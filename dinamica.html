@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laboratório Virtual de Dinâmica | Física Virtual</title>
+<meta name="description" content="Simulador de dinâmica gratuito: 1ª Lei de Newton, força de atrito, plano inclinado, blocos e polias e 2ª Lei, com gráficos em tempo real e o experimento mental de Galileu.">
+<meta name="theme-color" content="#14223a">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Laboratório Virtual de Dinâmica | Física Virtual"><meta property="og:description" content="Simulador de dinâmica gratuito: 1ª Lei de Newton, força de atrito, plano inclinado, blocos e polias e 2ª Lei, com gráficos em tempo real e o experimento mental de Galileu."><meta property="og:image" content="dinamica.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2728%27 fill=%27%23ff7a1a%27 stroke=%27%2314223a%27 stroke-width=%274%27/%3E%3C/svg%3E">
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Orbitron:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#dff3ff;--pn:#fff;--ink:#14223a;--mut:#4d5f7a;--ol:#14223a;--ac:#ff7a1a;--bl:#2f7bff;--fi:#eef6fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a30;--pn:#17294a;--ink:#f0f5ff;--mut:#b4c3dc;--ol:#05080f;--fi:#0f1d37;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1a30;--pn:#17294a;--ink:#f0f5ff;--mut:#b4c3dc;--ol:#05080f;--fi:#0f1d37;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.4 Fredoka,"Trebuchet MS",sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 16px;background:#14223a;border-bottom:4px solid #ffc21a}
+header .back{color:#fff;text-decoration:none;font-weight:700;border:2px solid #ffc21a;border-radius:99px;padding:5px 14px;white-space:nowrap}header .back:hover,header .back:focus-visible{background:#ffc21a;color:#14223a;outline:none}
+header small{display:flex;flex-direction:column;gap:2px;color:#fff;font-weight:700;line-height:1.15}header small span:last-child{font-size:13px;color:#b9ccea}
+header h1{margin:0;flex:1 1 300px;color:#fff;font:700 clamp(24px,3.6vw,38px)/1.1 Fredoka,"Trebuchet MS",sans-serif;letter-spacing:.5px}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:14px;padding:14px;max-width:1500px;margin:auto;align-items:start}
+html{-webkit-text-size-adjust:100%}button,select,input{touch-action:manipulation}
+.lab aside{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;overscroll-behavior:contain;padding:0 4px 6px 0;scrollbar-width:thin}
+.c{background:var(--pn);border:3px solid var(--ol);border-radius:20px;padding:12px;margin-bottom:14px;box-shadow:4px 4px 0 var(--ol)}
+.c h3{margin:0 0 8px;font-size:17px}
+canvas{display:block;width:100%;border-radius:14px}#cv{height:clamp(300px,54vh,540px);border:3px solid var(--ol);background:var(--fi)}#gr{height:300px;background:var(--fi)}
+.r{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);flex:1 1 90px}
+input,select{font:inherit;background:var(--fi);color:var(--ink);border:3px solid var(--ol);border-radius:12px;padding:5px 8px;width:100%;min-width:0}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--ac)}input[type=checkbox]{width:auto}
+button{font:700 15px Fredoka,sans-serif;border:3px solid var(--ol);border-radius:14px;padding:6px 12px;background:#ffc21a;color:#14223a;cursor:pointer;box-shadow:0 4px 0 var(--ol)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ol)}button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid var(--bl);outline-offset:2px}
+.go{background:#3ccf7e;font-size:18px;padding:8px 18px}.ptabs{display:flex;gap:8px;overflow-x:auto;padding:12px 14px 6px;max-width:1300px;margin:auto}.ptabs button{white-space:nowrap}.ptabs button[aria-pressed=true]{background:#2f7bff;color:#fff}
+.dgs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.dg{background:#0b1b14;border:3px solid var(--ol);border-radius:14px;padding:6px 8px;text-align:center;box-shadow:3px 3px 0 var(--ol)}
+.dg b{display:block;font:800 clamp(12px,2.4vw,19px)/1.3 Orbitron,"Courier New",monospace;color:#5dffa0;text-shadow:0 0 8px #1fd46a;white-space:nowrap}.dg i{font:500 11px Fredoka,sans-serif;color:#7fbf9c;font-style:normal}
+table{border-collapse:collapse;width:100%;font-size:13px}td{border-bottom:2px solid var(--fi);padding:3px 6px;text-align:right}td:first-child{text-align:left}
+.nt{background:var(--fi);border:2px solid var(--ol);border-radius:12px;padding:8px 10px;margin:8px 0}details{margin-bottom:8px}summary{cursor:pointer;font-weight:700;font-size:16px}
+.eq{font:600 14px "Courier New",monospace;white-space:pre-wrap}.pr{display:flex;gap:6px;align-items:center}.pr input[type=number]{width:84px;flex:0 0 84px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.hd{display:flex;align-items:center;gap:8px;margin-bottom:8px}.hd h3{margin:0;flex:1}
+.i{width:26px;height:26px;padding:0;border-radius:50%;font:italic 700 15px Georgia,serif;background:#fff;color:#2f7bff;box-shadow:0 2px 0 var(--ol)}
+.pop{background:var(--fi);border:2px solid var(--ol);border-radius:12px;padding:8px 10px;margin:0 0 8px;font-size:13px}
+.chips label{flex:0 0 auto;flex-direction:row;align-items:center;gap:5px;color:var(--ink);font-size:13px;border:2px solid var(--c,var(--ol));border-radius:99px;padding:2px 9px;background:var(--fi)}.chips input{accent-color:var(--c,var(--ac))}
+.sm{font-size:13px;padding:3px 10px;box-shadow:0 3px 0 var(--ol)}
+.grs{display:block}.grs[hidden]{display:none}.gc{height:clamp(200px,32vh,280px);background:var(--fi);border:3px solid var(--ol)}
+.eqs{display:flex;flex-wrap:wrap;gap:4px 16px;font:600 12px "Courier New",monospace;color:var(--mut);margin-bottom:8px}
+#ins{height:184px;background:var(--fi);border:3px solid var(--ol)}
+.tot td{font-weight:700;border-top:3px solid var(--ol)}
+#tut{border-color:var(--bl)}#tut .tl{font-size:12px;font-weight:700;color:var(--bl);letter-spacing:.6px;margin-bottom:2px}#tut h3{font-size:19px;margin:0 0 6px}#tut p{margin:0 0 8px}
+#tut .ln{background:var(--fi);border:2px solid var(--ol);border-radius:12px;padding:6px 10px;margin:6px 0;font-size:14px}#tut .tg{display:inline-block;color:#fff;font-weight:700;font-size:12px;border-radius:99px;padding:1px 9px;margin-right:6px;border:2px solid var(--ol)}
+.dots{display:flex;gap:5px;flex:1;justify-content:center}.dots i{width:10px;height:10px;border-radius:50%;background:var(--fi);border:2px solid var(--ol)}.dots i.on{background:var(--bl)}
+
+/* ===== Celular / tablet em pé: cena fixa no topo, controles logo abaixo ===== */
+@media(max-width:900px){
+ .lab{display:flex;flex-direction:column;align-items:stretch;padding:8px 8px 20px;gap:0}.lab section,.lab aside{display:contents}
+ .c{margin-bottom:10px;padding:10px;border-radius:16px;box-shadow:3px 3px 0 var(--ol)}
+ #stg{order:1;position:sticky;top:0;z-index:30;padding:8px;margin-bottom:10px}
+ #cv{height:clamp(190px,34vh,320px)}
+ #stg .r{margin:6px 0 0;gap:6px;flex-wrap:nowrap}#stg .r label{flex:1 1 0!important;min-width:0}#stg .r button{flex:0 0 auto}#stg select{padding:4px 2px}
+ #stg .chips{overflow-x:auto;flex-wrap:nowrap;padding-bottom:3px;scrollbar-width:none}#stg .chips::-webkit-scrollbar{display:none}
+ #tut{order:2}#cExp{order:3}#cIns{order:4}#cGr{order:5}
+ .ptabs{padding:8px 8px 4px}
+ header{padding:8px 12px;gap:2px 12px}header h1{font-size:22px;flex-basis:100%;order:2}header small{flex-direction:row;gap:6px;font-size:11px}header small span:last-child{font-size:11px}
+ button{min-height:44px}.sm,.i{min-height:0}.i{width:30px;height:30px}.go{padding:6px 14px}
+ input,select{font-size:16px;min-height:42px}input[type=range]{min-height:34px}input[type=checkbox]{min-height:0}
+ .pr input[type=number]{width:78px;flex-basis:78px}
+ #ins{height:auto}
+}
+@media(max-width:480px){#stg .r button{padding:6px 8px;font-size:14px}#stg label{font-size:11px}#stg select{padding:4px 4px}}
+/* ===== Celular deitado: cena à esquerda (fixa), controles à direita ===== */
+@media(orientation:landscape) and (max-height:540px){
+ .lab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px 10px;align-items:start;padding:6px 8px}
+ .lab>section,.lab>aside{display:contents}
+ #stg{grid-column:1;grid-row:1/span 9;position:sticky;top:6px;align-self:start;margin-bottom:0}
+ #tut,#cExp,#cIns,#cGr{grid-column:2}
+ #cv{height:calc(100vh - 128px);min-height:150px;max-height:420px}
+ header{display:none}.ptabs{padding:6px 8px 2px}.ptabs button{min-height:34px;padding:3px 10px;font-size:13px}
+}
+#acc{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 0;padding:4px 14px;background:var(--fi);border:3px solid var(--ol);border-radius:14px;font-size:13px;color:var(--mut)}#acc b{font:700 19px Fredoka,sans-serif;color:#d9480f;white-space:nowrap}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #acc b{color:#ffb070}}
+</style></head><body>
+<header><a class="back" href="index.html">← Física Virtual</a><small><span>Instituto Federal do Piauí</span><span>Campus Corrente</span></small><h1>Laboratório Virtual de Dinâmica</h1></header>
+<nav id="mods" class="ptabs" aria-label="Módulos"></nav>
+<main class="lab"><section>
+<div class="c" id="tut" hidden></div>
+<div class="c" id="stg"><canvas id="cv" role="img" aria-label="Cena do experimento com vetores de força"></canvas>
+<div id="acc" aria-live="off"></div>
+<div class="r"><button class="go" id="pl">▶ Iniciar</button><button id="rs">⏮ Reiniciar</button>
+<label style="flex:0 0 100px">Ritmo<select id="spd"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+<label style="flex:0 0 130px">Agente<select id="ag"><option value="0">Nenhum</option><option value="1" selected>Empurrar</option><option value="2">Puxar (corda)</option></select></label></div>
+<div class="r chips" id="vch" aria-label="Vetores visíveis"></div></div>
+<div class="c" id="cIns"><h3>Instrumentos</h3><canvas id="ins" role="img" aria-label="Cronômetro, velocímetro, acelerômetro e dinamômetro"></canvas></div>
+<div class="c" id="cGr"><div class="hd"><h3>Gráfico em função do tempo</h3><select id="gv" aria-label="Variável do gráfico" style="width:auto;flex:0 1 190px;min-height:0;padding:3px 8px;font-size:14px"><option value="0">Velocidade v</option><option value="1">Aceleração a</option><option value="2">Força resultante Fᵣ</option><option value="3">Posição x</option></select><button class="sm" id="tg">Esconder</button></div><div class="grs" id="grs"><canvas class="gc" role="img" aria-label="Gráfico da variável escolhida em função do tempo"></canvas></div></div>
+</section>
+<aside><div class="c" id="cExp"><div class="hd"><h3>Experimento</h3><button class="i" aria-label="Sobre este experimento">i</button></div><div class="pop" id="exi" hidden></div><select id="ex" aria-label="Experimento"></select><div id="ctl"></div></div></aside>
+</main>
+<script>
+/*T0*/
+const G=9.8,D=Math.PI/180,$=s=>document.querySelector(s);
+const f=(n,d=2)=>{n=+n;if(Math.abs(n)<.5*Math.pow(10,-d))n=0;return n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})};
+/* Integrador: força motriz Fd (sem atrito), normal N, atrito estático/cinético, massa efetiva M.
+   Entre passos as forças são constantes: x += v h + a h²/2 é exato (Verlet de 2ª ordem); h = 2 ms. */
+function galAcc(p,x,v){const L=x<0,th=(L?p.al:p.be)*D,g1=(L?1:-1)*G*Math.sin(th),fm=p.mu*G*Math.cos(th);
+ if(Math.abs(v)<1e-9){if(Math.abs(g1)<=fm+1e-12)return[0,-g1];const q=-Math.sign(g1)*fm;return[g1+q,q]}
+ const q=-Math.sign(v)*fm;return[g1+q,q]}
+/* Trilho em V sem atrito (ou com μ): s<0 = 1º plano, s>0 = 2º plano. Cada passo é cortado nos eventos (parada no ápice e passagem pelo vale), então a energia se conserva. */
+function galStep(S,p,h){let rest=h,d=0;
+ while(rest>1e-12&&d++<8){const[a]=galAcc(p,S.x,S.v),v=S.v,x=S.x;let te=rest,ev=0;
+  if(v!==0&&a!==0&&(v+a*rest)*v<0){const ts=-v/a;if(ts<te){te=ts;ev=1}}
+  const xn=x+v*rest+.5*a*rest*rest;
+  if((x<0)!==(xn<0)){let tc=rest;const D2=v*v-2*a*x;
+   if(Math.abs(a)<1e-12){if(v!==0)tc=-x/v}
+   else if(D2>=0){const r=[(-v+Math.sqrt(D2))/a,(-v-Math.sqrt(D2))/a].filter(q=>q>1e-15&&q<=rest+1e-12);if(r.length)tc=Math.min(...r)}
+   if(tc<te){te=tc;ev=2}}
+  S.x=x+v*te+.5*a*te*te;S.v=v+a*te;rest-=te;
+  if(ev===1)S.v=0;if(ev===2)S.x=(xn<0?-1:1)*1e-9}
+ const[a,q]=galAcc(p,S.x,S.v);S.a=a;S.fr=q*p.m;
+ if(S.x>0)S.hm=Math.max(S.hm||0,S.x*Math.sin(p.be*D));if(S.x>400)S.done=true}
+function stepPhys(S,m,h){if(m.step){m.step(S,m,h);S.t+=h;return}
+ let a,fr;const ms=m.ms,mk=m.mk;
+ if(Math.abs(S.v)<1e-9){S.v=0;
+  if(Math.abs(m.Fd)<=ms*m.N+1e-12){a=0;fr=0-m.Fd}
+  else{fr=-Math.sign(m.Fd)*mk*m.N;a=(m.Fd+fr)/m.M}}
+ else{fr=-Math.sign(S.v)*mk*m.N;a=(m.Fd+fr)/m.M}
+ const vn=S.v+a*h;
+ if(S.v!==0&&vn*S.v<0){const ts=-S.v/a;S.x+=S.v*ts/2;S.v=0;if(Math.abs(m.Fd)<=ms*m.N+1e-12){a=0;fr=0-m.Fd}}
+ else{S.x+=S.v*h+.5*a*h*h;S.v=vn}
+ S.a=Math.abs(a)<1e-9?0:a;S.fr=Math.abs(fr)<1e-9?0:fr;S.t+=h;
+ if(m.lim){const[lo,hi]=m.lim;if(S.x>=hi||S.x<=lo){S.x=Math.min(hi,Math.max(lo,S.x));S.v=0;S.a=0;S.done=true}}
+}
+const ropeAng=()=>(E[cur]&&E[cur].kind==='flat'&&+$('#ag').value===3)?(p.th||0)*D:0;
+const fl=(p,F,Fd,N,ms,mk,M,lim,ex)=>{const th=ropeAng();if(th>0){const c=Math.cos(th),sn=Math.sin(th),Ty=F.reduce((a,v)=>a+Math.abs(v[0])*sn,0);F=F.map(v=>[v[0]*c,Math.abs(v[0])*sn,v[2],1]);Fd*=c;N=Math.max(0,N-Ty);ex=(ex||0)}return fl0(p,F,Fd,N,ms,mk,M,lim,ex)};
+const fl0=(p,F,Fd,N,ms,mk,M,lim,ex)=>({F,Fd,N,ms:Math.max(ms,mk),mk,M,lim,W:p.m*G,ref:Math.max(p.m*G,ex||0,...F.map(v=>Math.hypot(v[0],v[1]))),ex:Math.max(ex||0,...F.map(v=>Math.hypot(v[0],v[1])))});
+const base=(S,m)=>[['Tempo',f(S.t),'s'],['Posição',f(S.x),'m'],['Velocidade',f(S.v),'m/s'],['Aceleração',f(S.a),'m/s²'],['Fᵣ = M·a',f(m.M*S.a),'N']];
+const sl=(p,F,x)=>p.slid!=null;
+/* tamanhos reais × ~60 px/m (o boneco tem ≈1,75 m ≈ 105 px) */
+const OB=[{n:'Caixa de sapatos',m:.3,w:20,h:12},{n:'Caixa de papelão',m:1.2,w:27,h:24},{n:'Caixote de madeira',m:2.4,w:33,h:28},{n:'Botijão de gás',m:13,w:21,h:30},{n:'Geladeira',m:55,w:39,h:105},{n:'Piano',m:230,w:90,h:78},{n:'Cofre-forte',m:500,w:45,h:57}];
+const OP=d=>['obj','Objeto',0,OB.length-1,1,d-1,'','o'],dfl=(P,o)=>P.map(q=>q[0] in o?[...q.slice(0,5),o[q[0]],...q.slice(6)]:q);
+const w1=(p,S,m)=>Math.abs(m.M*S.a)<1e-6?(Math.abs(S.v)<1e-6?'Fᵣ = 0 e v = 0: o corpo permanece em repouso.':'Fᵣ = 0: a velocidade permanece constante ('+f(S.v)+' m/s) mesmo sem força aplicada — é a inércia.'):'Há força resultante ('+f(m.M*S.a)+' N): a velocidade está variando com a = '+f(S.a)+' m/s².';
+const e1={mod:0,n:'Empurrão e deslize',intro:'Um corpo livre de força resultante mantém o repouso ou o movimento retilíneo uniforme. Aplique uma força (para a direita ou para a esquerda) e veja o que acontece depois que ela cessa. Em "Tempo de queda" a força diminui aos poucos até zero.',
+ vars:'F força aplicada durante Δt · μe e μc atritos estático e cinético (o μe define a superfície).',eq:'Fᵣ = 0  ⇒  v = constante\nSe F age por Δt: Δv = (F/m)·Δt',
+ P:[OP(3),['F','Força aplicada (− = esquerda)',-200,200,1,6,'N'],['Tf','Duração da força',0,10,.1,2,'s'],['Td','Tempo de queda da força',0,10,.1,0,'s'],['ms','μ estático (superfície)',0,1,.01,0,''],['mk','μ cinético',0,1,.01,0,''],['th','Ângulo da corda (trator)',0,60,1,30,'°']],
+ M:(p,t)=>{const k=t<p.Tf?1:p.Td>0&&t<p.Tf+p.Td?1-(t-p.Tf)/p.Td:0,F=p.F*k;return fl(p,[[F,0,'F']],F,p.m*G,p.ms,p.mk,p.m,0,Math.abs(p.F))},kind:'flat',res:(p,S,m)=>base(S,m),why:w1};
+const E=[e1,
+{...e1,n:'Força que diminui aos poucos',intro:'A força é aplicada por Duração e depois cai linearmente até zero durante o Tempo de queda. A aceleração diminui junto, e a velocidade para de crescer quando Fᵣ chega a zero.',P:dfl(e1.P,{v0:0,Tf:2,Td:3})},
+{mod:0,n:'Forças opostas (equilíbrio)',intro:'Duas forças de sentidos contrários agem sobre o corpo. Se forem iguais, a força resultante é nula e a velocidade não muda.',vars:'F₁ aponta para a direita · F₂ para a esquerda.',eq:'Fᵣ = F₁ − F₂\nFᵣ = 0  ⇒  v constante',
+ P:[OP(3),['F1','Força F₁ (→)',0,200,1,20,'N'],['F2','Força F₂ (←)',0,200,1,20,'N'],['ms','μ estático (superfície)',0,1,.01,0,''],['mk','μ cinético',0,1,.01,0,''],['th','Ângulo da corda (trator)',0,60,1,30,'°']],
+ M:(p,t)=>fl(p,[[p.F1,0,'F₁'],[-p.F2,0,'F₂']],p.F1-p.F2,p.m*G,p.ms,p.mk,p.m,0,Math.max(p.F1,p.F2)),kind:'flat',res:(p,S,m)=>base(S,m),why:w1},
+{mod:1,n:'Atrito estático e cinético',
+ intro:'Aumente a força aos poucos. Enquanto F ≤ μe·N o atrito estático iguala F e o corpo não se move; ao ultrapassar, ele desliza e o atrito cai para μc·N.',
+ vars:'N (N) normal · μe e μc coeficientes · F(t) = taxa·t até o máximo · f atrito.',
+ eq:'N = m·g\nParado: f = F (≤ μe·N)\nDeslizando: f = μc·N ; a = (F − μc·N)/m',
+ P:[OP(3),['F','Força máxima',0,300,1,40,'N'],['rate','Taxa de aumento (0 = fixa)',0,50,.5,10,'N/s'],['ms','μ estático',0,1,.01,.5,''],['mk','μ cinético',0,1,.01,.35,''],['th','Ângulo da corda (trator)',0,60,1,30,'°']],
+ M:(p,t)=>{const F=p.rate>0?Math.min(p.F,p.rate*t):p.F;return fl(p,[[F,0,'F']],F,p.m*G,p.ms,p.mk,p.m,0,p.F)},kind:'flat',
+ res:(p,S,m)=>base(S,m).concat([['N = m·g',f(m.N),'N'],['f máx. estático',f(m.ms*m.N),'N'],['f cinético',f(m.mk*m.N),'N'],['Atrito atual',f(Math.abs(S.fr)),'N']]).concat(S.slid!=null?[['Início do deslize',f(S.slid),'s']]:[]),
+ why:(p,S,m)=>S.slid!=null?'O corpo começou a deslizar em t = '+f(S.slid)+' s, quando F superou μe·N = '+f(m.ms*m.N)+' N. Depois o atrito caiu para μc·N = '+f(m.mk*m.N)+' N.':(S.v===0&&m.Fd>0?'Em repouso: f = F = '+f(m.Fd)+' N (limite '+f(m.ms*m.N)+' N). O corpo só desliza se F ultrapassar esse limite.':'')},
+{mod:2,n:'Plano inclinado',
+ intro:'O peso se decompõe em P∥ (puxa o corpo ladeira abaixo) e P⊥ (comprimido contra o plano, equilibrado por N). O atrito se opõe ao deslizamento.',
+ vars:'θ ângulo · P∥ = m·g·senθ · P⊥ = m·g·cosθ · N normal · f atrito.',
+ eq:'N = m·g·cosθ\nSem atrito: a = g·senθ\nCom atrito: se tgθ ≤ μe fica parado; senão a = g(senθ − μc·cosθ)',
+ P:[OP(3),['th','Ângulo θ',0,80,1,35,'°'],['at','Com atrito',0,1,1,1,'','c'],['ms','μ estático',0,1.2,.01,.6,''],['mk','μ cinético',0,1.2,.01,.4,'']],
+ M:(p,t)=>{const th=p.th*D,A=p.at?1:0,o=fl(p,[],p.m*G*Math.sin(th),p.m*G*Math.cos(th),A*p.ms,A*p.mk,p.m,[0,4.3]);o.th=th;return o},kind:'inc',
+ res:(p,S,m)=>{const th=m.th,A=p.at?1:0,at=Math.tan(th)<=A*p.ms?0:G*(Math.sin(th)-A*p.mk*Math.cos(th));return base(S,m).concat([['P∥ = m g senθ',f(m.Fd),'N'],['P⊥ = m g cosθ',f(m.N),'N'],['Normal N',f(m.N),'N'],['Atrito f',f(-S.fr),'N'],['a (fórmula)',f(at),'m/s²']])},
+ why:(p,S,m)=>!p.at?'Sem atrito: a = g·senθ = '+f(G*Math.sin(m.th))+' m/s², independente da massa.':(Math.tan(m.th)<=m.ms?'tgθ = '+f(Math.tan(m.th))+' ≤ μe = '+f(m.ms)+': o atrito estático equilibra P∥ e o bloco não desce.':'tgθ = '+f(Math.tan(m.th))+' > μe: o bloco desliza com a = g(senθ − μc·cosθ) = '+f(S.a)+' m/s². A massa se cancela.')},
+{mod:3,n:'Máquina de Atwood',
+ intro:'Dois blocos pendurados por um fio que passa por uma polia ideal. O mais pesado desce, o outro sobe com a mesma aceleração.',
+ vars:'m₁ (esq.) e m₂ (dir.) · T tração · a aceleração (positiva quando m₂ desce).',
+ eq:'a = (m₂ − m₁)·g/(m₁ + m₂)\nT = 2·m₁·m₂·g/(m₁ + m₂)',
+ P:[['m1','Massa m₁',.5,15,.1,2,'kg'],['m2','Massa m₂',.5,15,.1,3,'kg']],
+ M:(p,t)=>({F:[],Fd:(p.m2-p.m1)*G,N:0,ms:0,mk:0,M:p.m1+p.m2,lim:[-1.5,1.5],ref:Math.max(p.m1,p.m2)*G}),kind:'atw',
+ res:(p,S,m)=>base(S,m).concat([['Tração T',f(p.m1*(G+S.a)),'N'],['a (fórmula)',f((p.m2-p.m1)*G/(p.m1+p.m2)),'m/s²'],['Peso m₁ / m₂',f(p.m1*G)+' / '+f(p.m2*G),'N']]),
+ why:(p,S,m)=>p.m1===p.m2?'Massas iguais: Fᵣ = 0 e o sistema fica em equilíbrio.':'O bloco '+(p.m2>p.m1?'m₂':'m₁')+' é mais pesado e desce. A tração ('+f(p.m1*(G+S.a))+' N) fica entre os dois pesos.'},
+{mod:3,n:'Bloco na mesa + bloco pendente',
+ intro:'O bloco 1 desliza sobre a mesa puxado pelo peso do bloco 2, que pende pela polia. O atrito da mesa se opõe ao movimento.',
+ vars:'m₁ (mesa) · m₂ (pendente) · T tração · μ atrito da mesa.',
+ eq:'a = (m₂·g − μc·m₁·g)/(m₁ + m₂)\nT = m₁(a + μc·g) = m₂(g − a)\nParado se m₂ g ≤ μe m₁ g',
+ P:[['m1','Massa m₁ (mesa)',.5,15,.1,3,'kg'],['m2','Massa m₂ (pendente)',.5,15,.1,2,'kg'],['ms','μ estático',0,1,.01,.5,''],['mk','μ cinético',0,1,.01,.3,'']],
+ M:(p,t)=>({F:[],Fd:p.m2*G,N:p.m1*G,ms:Math.max(p.ms,p.mk),mk:p.mk,M:p.m1+p.m2,lim:[0,2.5],ref:Math.max(p.m1,p.m2)*G}),kind:'tab',
+ res:(p,S,m)=>{const T=p.m2*(G-S.a);return base(S,m).concat([['Tração T',f(T),'N'],['Atrito f',f(-S.fr),'N'],['m₂·g vs μe·m₁·g',f(p.m2*G)+' / '+f(m.ms*p.m1*G),'N']])},
+ why:(p,S,m)=>S.v===0&&S.a===0&&!S.done?'m₂·g ('+f(p.m2*G)+' N) não supera o atrito estático máximo ('+f(m.ms*p.m1*G)+' N): o sistema fica parado e T = m₂·g.':'O peso de m₂ vence o atrito; a = '+f(S.a)+' m/s². Como m₂ acelera, T = m₂(g − a) é menor que m₂·g.'},
+{mod:3,n:'Três blocos e polia',
+ intro:'Os blocos A e B estão na mesa, ligados por um fio (T₁); B se liga por outro fio (T₂) ao bloco C, que pende. Cada fio tem a sua tração.',
+ vars:'m₁, m₂ (mesa) · m₃ (pendente) · T₁ entre A e B · T₂ entre B e C.',
+ eq:'a = (m₃·g − μc(m₁+m₂)g)/(m₁+m₂+m₃)\nT₁ = m₁(a + μc·g)\nT₂ = m₃(g − a)',
+ P:[['m1','Massa m₁ (A)',.5,10,.1,2,'kg'],['m2','Massa m₂ (B)',.5,10,.1,2,'kg'],['m3','Massa m₃ (C)',.5,15,.1,3,'kg'],['ms','μ estático',0,1,.01,.5,''],['mk','μ cinético',0,1,.01,.3,'']],
+ M:(p,t)=>({F:[],Fd:p.m3*G,N:(p.m1+p.m2)*G,ms:Math.max(p.ms,p.mk),mk:p.mk,M:p.m1+p.m2+p.m3,lim:[0,2.2],ref:Math.max(p.m1+p.m2,p.m3)*G}),kind:'tab3',
+ res:(p,S,m)=>base(S,m).concat([['Tração T₁',f(p.m1*(S.a-S.fr/(p.m1+p.m2))),'N'],['Tração T₂',f(p.m3*(G-S.a)),'N'],['Atrito total',f(-S.fr),'N']]),
+ why:(p,S,m)=>S.a===0&&S.v===0&&!S.done?'Peso de C menor que o atrito estático máximo: tudo em repouso.':'Os três corpos têm a mesma aceleração, '+f(S.a)+' m/s². T₂ ('+f(p.m3*(G-S.a))+' N) é maior que T₁, pois T₂ precisa acelerar A e B e vencer o atrito.'},
+{mod:4,n:'Duas forças inclinadas',
+ intro:'Duas forças em ângulos diferentes agem sobre o corpo. A componente vertical altera a normal (e o atrito); a horizontal acelera o corpo.',
+ vars:'F₁, F₂ (N) com ângulos α, β medidos a partir do eixo x · N = m·g − Fᵣy · μ atrito.',
+ eq:'Fᵣx = F₁cosα + F₂cosβ\nFᵣy = F₁senα + F₂senβ + N − m·g = 0  ⇒  N = m·g − (F₁senα + F₂senβ)\na = (Fᵣx − μ·N)/m',
+ P:[OP(3),['F1','Força F₁',0,60,.5,20,'N'],['al','Ângulo α',-90,270,1,30,'°'],['F2','Força F₂',0,60,.5,10,'N'],['be','Ângulo β',-90,270,1,-45,'°'],['mu','Atrito (μ)',0,.8,.01,.2,'']],
+ M:(p,t)=>{const a=p.al*D,b=p.be*D,x1=p.F1*Math.cos(a),y1=p.F1*Math.sin(a),x2=p.F2*Math.cos(b),y2=p.F2*Math.sin(b),N=Math.max(0,p.m*G-y1-y2);return fl(p,[[x1,y1,'F₁'],[x2,y2,'F₂']],x1+x2,N,p.mu,p.mu*.85,p.m)},kind:'flat',
+ res:(p,S,m)=>base(S,m).concat([['Fᵣx aplicada',f(m.Fd),'N'],['Normal N',f(m.N),'N'],['Atrito f',f(Math.abs(S.fr)),'N']]).concat([.5,2].map(k=>{const Nk=Math.max(0,k*m.W-(m.W-m.N)),a=Math.abs(m.Fd)>m.ms*Nk?(m.Fd-Math.sign(m.Fd)*m.mk*Nk)/(k*p.m):0;return['a com '+f(k,1)+'×m',f(a),'m/s²']})),
+ why:(p,S,m)=>(m.N===0?'Atenção: a componente vertical supera o peso (N = 0) — o corpo descolaria da superfície; o modelo aqui só trata o movimento horizontal. ':'')+'A componente vertical muda N para '+f(m.N)+' N, alterando o atrito. Com a mesma força resultante, a massa menor acelera mais (veja a tabela).'},
+{mod:0,n:'Experimento de Galileu (tutorial)',kind:'gal',acc:1,
+ intro:'O experimento mental de Galileu: uma bola lisa desce um plano e sobe outro, sem atrito. Diminuindo a inclinação do 2º plano até ele ficar horizontal, Galileu deduziu que a bola nunca pararia: a lei da inércia. Siga o tutorial acima.',
+ vars:'α ângulo do 1º plano · β ângulo do 2º plano · h₀ altura de onde a bola é solta · μ atrito (0 = ideal) · P∥ componente do peso ao longo do plano · s posição ao longo do trilho (0 = vale).',
+ eq:'Sem atrito: Ep + Ec = m·g·h + ½·m·v² = constante\nNo plano: Fᵣ = P∥ = m·g·senθ  (a = g·senθ)\nNo horizontal: Fᵣ = 0  ⇒  v constante',
+ tutD:{al:30,be:30,H:1,mu:0,m:1},
+ tut:[
+ {t:'Antes de começar: a pergunta de Galileu',txt:'No século XVII acreditava-se que todo corpo em movimento precisa de uma força para continuar se movendo. Galileu desconfiou: e se o que para os corpos for o <b>atrito</b>, e não a falta de força? Como não dá para eliminar o atrito de verdade, ele <b>imaginou</b> planos perfeitamente lisos. É isso que você vai reproduzir aqui.',do:'Veja a cena: à esquerda o 1º plano (ângulo α), no meio o vale, à direita o 2º plano (ângulo β). A bola é solta do repouso na altura h₀ (linha vermelha tracejada) e <b>não há atrito</b> (μ = 0). Clique em <b>Próximo</b>.'},
+ {t:'Passo 1 · Dois planos iguais (α = β = 30°)',pre:'Até que altura a bola vai subir no 2º plano: abaixo de h₀, exatamente h₀ ou acima de h₀? Anote sua resposta.',do:'Clique em <b>▶ Iniciar</b> e acompanhe a bola descer e subir.',obs:'Na tabela, <b>Altura máx. no 2º plano</b> chega a 1,00 m, igual a h₀: a bandeira verde para exatamente na linha tracejada. Sem atrito, a bola devolve toda a altura que perdeu (a energia mecânica total fica constante).',set:{be:30}},
+ {t:'Passo 2 · Diminua a inclinação do 2º plano (β = 15°)',pre:'Com o 2º plano menos inclinado, a bola ainda sobe até h₀ ou fica mais baixo?',do:'Clique em <b>▶ Iniciar</b> (o ângulo β já foi ajustado para 15°).',obs:'A altura máxima continua 1,00 m. O que mudou foi o caminho: a bola percorre uma distância <b>bem maior</b> para recuperar a mesma altura, e a aceleração no 2º plano (acelerômetro) é menor.',set:{be:15}},
+ {t:'Passo 3 · Quase horizontal (β = 5°)',pre:'E se o 2º plano ficar quase plano? A bola ainda tenta chegar a h₀?',do:'Clique em <b>▶ Iniciar</b>. Se achar lento, mude o Ritmo para 2×. A câmera acompanha a bola.',obs:'Mesma altura final (1,00 m), mas agora ela precisa de mais de 11 m de trilho, com aceleração de apenas ≈ 0,85 m/s² (g·sen 5°). Quanto mais plano, mais longe a bola vai.',set:{be:5}},
+ {t:'Passo 4 · O limite: plano horizontal (β = 0°)',pre:'Se o 2º plano for horizontal, a bola nunca consegue subir até h₀. Então onde ela para?',do:'Clique em <b>▶ Iniciar</b> e use o Ritmo 4×. Olhe o velocímetro, o acelerômetro e o painel Força resultante.',obs:'Ela <b>não para</b>: a velocidade fica constante (≈ 4,43 m/s), a aceleração é 0 e Fᵣ = 0 (a normal anula o peso). A bola segue em linha reta para sempre, sem nenhuma força empurrando. Isso é a inércia.',set:{be:0}},
+ {t:'Conclusão · A Lei da Inércia',txt:'Galileu concluiu que o que <b>muda</b> a velocidade de um corpo é uma força (a inclinação dos planos, o atrito); para <b>manter</b> o movimento não é preciso força nenhuma. Newton generalizou isso na <b>1ª Lei</b>: se a força resultante é nula, o corpo em repouso continua em repouso e o corpo em movimento continua em movimento retilíneo uniforme.',obs:'Compare: nos planos inclinados Fᵣ = P∥ ≠ 0 e a velocidade varia; no horizontal Fᵣ = 0 e a velocidade é constante. Confira no painel <b>Força resultante</b>.',do:'Se quiser, clique em <b>▶ Iniciar</b> para rever o plano horizontal.',set:{be:0}},
+ {t:'Agora é com você · E o atrito do mundo real?',pre:'Com um pouco de atrito, a bola ainda chega a h₀? E no plano horizontal, ela continua para sempre?',do:'O atrito já está em μ = 0,05 e β = 15°. Clique em <b>▶ Iniciar</b>; depois coloque β = 0° e rode de novo. Depois explore à vontade: massa da bola, altura h₀ e ângulos.',obs:'Com atrito a bola não alcança h₀ e, no horizontal, vai parando. É por isso que no dia a dia tudo para: o que gasta o movimento é o atrito, uma força contra ele. E a massa da bola não muda nada no movimento (teste!).',set:{be:15,mu:.05}}],
+ P:[['m','Massa da bola',.2,5,.1,1,'kg'],['H','Altura inicial h₀',.3,2,.05,1,'m'],['al','Ângulo do 1º plano α',10,60,1,30,'°'],['be','Ângulo do 2º plano β',0,60,1,30,'°'],['mu','Atrito μ',0,.3,.01,0,'0 = ideal']],
+ x0:p=>-p.H/Math.sin(p.al*D),
+ M:(p,t)=>{const L=S.x<0,th=(L?p.al:p.be)*D;return{M:p.m,W:p.m*G,N:p.m*G*Math.cos(th),Fd:p.m*G*Math.sin(th)*(L?1:-1),lab:'P∥ (peso ao longo do plano)',al:p.al*D,be:p.be*D,ms:0,mk:0,ref:p.m*G,step:(S,m,h)=>galStep(S,p,h)}},
+ res:(p,S,m)=>{const L=S.x<0,y=L?-S.x*Math.sin(p.al*D):S.x*Math.sin(p.be*D),Ep=p.m*G*y,Ec=.5*p.m*S.v*S.v,b=base(S,m);b[1]=['Posição no trilho s',f(S.x),'m'];
+  return b.concat([['Altura atual h',f(y),'m'],['Altura inicial h₀',f(p.H),'m'],['Altura máx. no 2º plano',f(S.hm||0),'m'],['Energia potencial',f(Ep),'J'],['Energia cinética',f(Ec),'J'],['Energia mecânica total',f(Ep+Ec),'J']])},
+ why:(p,S,m)=>{const L=S.x<0,at=p.mu>0?' O atrito tira energia da bola a cada metro percorrido.':'';
+  if(L)return 'No 1º plano só P∥ = m·g·senα = '+f(m.Fd)+' N age ao longo do plano (a normal cancela P⊥): Fᵣ ≠ 0 e a bola acelera.'+at;
+  if(p.be===0)return p.mu>0?'Plano horizontal com atrito: só o atrito atua e a bola vai desacelerando até parar. Sem ele, ela seguiria para sempre.':'Plano horizontal sem atrito: Fᵣ = 0, a = 0 e a velocidade fica constante em '+f(S.v)+' m/s. É a inércia.';
+  return 'No 2º plano P∥ aponta ladeira abaixo, contra o movimento de subida: a velocidade diminui. Altura máx. até agora: '+f(S.hm||0)+' m (h₀ = '+f(p.H)+' m).'+at}}
+];
+/*T1*/
+const MODS=['1ª Lei de Newton','Força de Atrito','Plano Inclinado','Blocos e Polias','Aplicações da 2ª Lei'];
+const C={F:'#ef3b36',P:'#2f7bff',N:'#1fa35a',f:'#9a4dff',T:'#0a9aa5',R:'#ff7a1a'};
+let cur=0,p={},S,run=false,last=0,mod=0;
+let g,noLab=0;const cv=$('#cv'),g0=cv.getContext('2d'),ci=$('#ins'),gi=ci.getContext('2d'),GC=[...document.querySelectorAll('.gc')];g=g0;
+let W=0,H=0,col={};
+function fit(c,ctx){const r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}ctx.setTransform(r,0,0,r,0,0);return[w,h]}
+const KEY=Object.fromEntries(Object.entries(C).map(([k,v])=>[v,k])),vis={F:1,P:1,N:1,f:1,T:1,R:1};let showV=1,oh=40;
+const AR=a=>'→↗↑↖←↙↓↘'[Math.round(((a%(2*Math.PI))+2*Math.PI)%(2*Math.PI)/(Math.PI/4))%8],nice=x=>[1,2,5,10,20,50,100,200,500,1000,2000,5000].find(k=>x<=k)||1e4;
+function vec(x,y,fx,fy,c,l,sc,dash){const kk=KEY[c];if(mod===0?kk==='T'||((kk==='F'||kk==='f')&&!vis[kk]):!vis[kk])return;const M=Math.hypot(fx,fy),L=M*sc;if(L<3)return;const a=Math.atan2(-fy,fx),x2=x+Math.cos(a)*L,y2=y+Math.sin(a)*L,ph=Math.atan2(fy,fx);g.save();g.strokeStyle=g.fillStyle=c;g.lineWidth=dash?3:4;g.lineJoin='round';g.setLineDash(dash?[7,5]:[]);g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-10*Math.cos(a-.4),y2-10*Math.sin(a-.4));g.lineTo(x2-10*Math.cos(a+.4),y2-10*Math.sin(a+.4));g.fill();
+ const t=l+(showV&&(mod!==0||kk==='F'||kk==='f'||kk==='R')?' = '+f(M,1)+' N'+(mod===0&&!ropeAng()?'':' '+AR(ph)+' '+Math.round((ph/D+360)%360)+'°'):''),tx=x2+8*Math.cos(a)+3,ty=y2+8*Math.sin(a)-4;g.font='700 12px Fredoka,sans-serif';g.lineWidth=3;g.strokeStyle='#fffd';g.strokeText(t,tx,ty);g.fillText(t,tx,ty);g.restore()}
+function blk(cx,by,w,h,c,l){g.fillStyle=c;g.strokeStyle='#14223a';g.lineWidth=3;g.beginPath();g.roundRect(cx-w/2,by-h,w,h,7);g.fill();g.stroke();g.fillStyle='#fff';g.font='700 13px Fredoka,sans-serif';g.textAlign='center';g.fillText(l,cx,by-h/2+4);g.textAlign='left'}
+function drawObj(ix,cx,by,k){const o=OB[ix],i=ix+1,w=o.w*k,h=o.h*k,x=cx-w/2,t=by-h,rr=(c,r)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,t,w,h,r);g.fill();g.stroke()};g.save();g.strokeStyle='#14223a';g.lineWidth=3;g.lineJoin='round';
+ if(i==1){rr('#e9b44c',2);g.lineWidth=2;g.beginPath();g.moveTo(x,t+h*.3);g.lineTo(x+w,t+h*.3);g.stroke();g.fillStyle='#14223a';g.fillRect(x+w*.4,t+h*.55,w*.2,h*.12)}
+ else if(i==2){rr('#c9965f',2);g.fillStyle='#e8d3a8';g.fillRect(x+w*.4,t,w*.2,h);g.lineWidth=2;g.strokeRect(x+w*.4,t,w*.2,h);g.fillStyle='#fff6df';g.fillRect(x+w*.08,t+h*.58,w*.24,h*.3)}
+ else if(i==3){rr('#b97a3c',2);g.lineWidth=2;g.beginPath();g.moveTo(x,t+h/3);g.lineTo(x+w,t+h/3);g.moveTo(x,t+2*h/3);g.lineTo(x+w,t+2*h/3);g.moveTo(x+3,t+3);g.lineTo(x+w-3,by-3);g.moveTo(x+w-3,t+3);g.lineTo(x+3,by-3);g.stroke()}
+ else if(i==6){rr('#2f2a33',3);g.lineWidth=2;g.beginPath();g.moveTo(x,t+h*.14);g.lineTo(x+w,t+h*.14);g.stroke();g.fillStyle='#f4f1e8';g.fillRect(x+w*.3,t+h*.5,w*.7,h*.12);g.strokeRect(x+w*.3,t+h*.5,w*.7,h*.12);g.fillStyle='#14223a';for(let j=0;j<9;j++)g.fillRect(x+w*.32+j*w*.076,t+h*.5,w*.035,h*.07);g.fillStyle='#14223a';g.fillRect(x+w*.1,by-h*.16,w*.07,h*.16);g.fillRect(x+w*.83,by-h*.16,w*.07,h*.16)}
+ else if(i==7){rr('#59616e',3);g.fillStyle='#8c96a6';g.fillRect(x+w*.12,t+h*.12,w*.76,h*.76);g.lineWidth=2;g.strokeRect(x+w*.12,t+h*.12,w*.76,h*.76);g.fillStyle='#e8edf4';g.beginPath();g.arc(x+w*.5,t+h*.42,w*.17,0,7);g.fill();g.stroke();g.beginPath();g.moveTo(x+w*.5,t+h*.42);g.lineTo(x+w*.58,t+h*.36);g.stroke();g.fillStyle='#14223a';g.fillRect(x+w*.6,t+h*.68,w*.2,h*.06)}
+ else if(i==4){rr('#ffb21a',10);g.fillStyle='#14223a';g.fillRect(x+w*.28,t-6,w*.44,7);g.fillStyle='#fff';g.fillRect(x+4,t+h*.4,w-8,h*.25)}
+ else{rr('#e9f2fa',6);g.beginPath();g.moveTo(x,t+h*.32);g.lineTo(x+w,t+h*.32);g.stroke();g.fillStyle='#8aa0b8';g.fillRect(x+w-13,t+h*.1,5,h*.14);g.fillRect(x+w-13,t+h*.4,5,h*.24)}
+ if(noLab){g.restore();return}const L=f(o.m,1)+' kg',ly=h<60?t-6:by-h/2+4;g.font='700 12px Fredoka,sans-serif';g.textAlign='center';g.lineWidth=3;g.strokeStyle='#fffd';g.strokeText(L,cx,ly);g.fillStyle='#14223a';g.fillText(L,cx,ly);g.restore()}
+function ik(s,t,a,b){const dx=t[0]-s[0],dy=t[1]-s[1],d=Math.max(1,Math.min(Math.hypot(dx,dy),a+b-.5)),ba=Math.atan2(dy,dx),al=Math.acos(Math.max(-1,Math.min(1,(a*a+d*d-b*b)/(2*a*d)))),E=[ba+al,ba-al].map(q=>[s[0]+a*Math.cos(q),s[1]+a*Math.sin(q)]);return[E[0][1]>E[1][1]?E[0]:E[1],[s[0]+d*Math.cos(ba),s[1]+d*Math.sin(ba)]]}
+function limb(Q,c,w){g.save();g.lineCap=g.lineJoin='round';g.strokeStyle='#14223a';g.lineWidth=w+5;g.beginPath();Q.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();g.strokeStyle=c;g.lineWidth=w;g.stroke();g.fillStyle=c;g.strokeStyle='#14223a';g.lineWidth=2.5;Q.slice(1,-1).forEach(q=>{g.beginPath();g.arc(q[0],q[1],w/2+1.5,0,7);g.fill();g.stroke()});g.restore()}
+/* Manequim articulado: pernas e braços por cinemática (IK nos braços); pés sempre apoiados no chão */
+function man(hx,gy,fd,ld,T,P){const L1=26,L2=26,TO=36,ink='#14223a',sk='#f0cf9c',sd='#d6b27c',b=P.b,
+ lg=[0,1].map(i=>{const ph=P.ph+i*Math.PI,th=(1-b)*(P.act?(i?-.4:.55):(i?-.06:.06))+b*P.A*Math.sin(ph),kn=(1-b)*(P.act&&!i?.7:0)+b*1.1*Math.max(0,Math.cos(ph)),t2=th-kn;return{th,t2,dy:L1*Math.cos(th)+L2*Math.cos(t2)}}),
+ hy=gy-Math.max(lg[0].dy,lg[1].dy),pt=(x,y,a,l)=>[x+fd*l*Math.sin(a),y+l*Math.cos(a)],
+ lp=lg.map(q=>{const kx=pt(hx,hy,q.th,L1);return[[hx,hy],kx,pt(kx[0],kx[1],q.t2,L2)]}),
+ sh=[hx+ld*TO*Math.sin(P.phi),hy-TO*Math.cos(P.phi)],hd=[sh[0]+ld*17*Math.sin(P.phi),sh[1]-17*Math.cos(P.phi)],
+ tg=T||[sh[0]+fd*3,sh[1]+44],A0=ik(sh,tg,23,23),A1=ik(sh,[tg[0],tg[1]-(T?5:0)],23,23);
+ if(P.b>.6){g.save();g.strokeStyle=ink;g.globalAlpha=.35;g.lineWidth=3;g.lineCap='round';[0,1,2].forEach(n=>{const y=hy-40+n*22,x0=hx+P.bk*(26+n*7);g.beginPath();g.moveTo(x0,y);g.lineTo(x0+P.bk*(18+P.b*14),y);g.stroke()});g.restore()}
+ const mu=P.mu||0,shoe=q=>{g.save();g.fillStyle='#1b1b24';g.strokeStyle=ink;g.lineWidth=2.5;g.beginPath();g.ellipse(q[0]+fd*5,q[1]+3,10,4.5,0,0,7);g.fill();g.stroke();g.restore()},hand=q=>{g.save();g.fillStyle=sk;g.strokeStyle=ink;g.lineWidth=2.5;g.beginPath();g.arc(q[0],q[1],4.5+mu*1.5,0,7);g.fill();g.stroke();g.restore()};
+ limb(lp[1],'#cfc9b8',8+4*mu);shoe(lp[1][2]);limb([sh,A1[0],A1[1]],P.col,7+6*mu);hand(A1[1]);limb([[hx,hy],sh],P.col,13+9*mu);
+ g.save();g.fillStyle='#fff';g.strokeStyle=ink;g.lineWidth=2;g.beginPath();g.arc(sh[0]+fd*2,sh[1]+3,5.5,0,7);g.fill();g.stroke();g.fillStyle='#ffc21a';[.3,.55].forEach(u=>{g.beginPath();g.arc(hx+(sh[0]-hx)*u+fd*4,hy+(sh[1]-hy)*u,1.8,0,7);g.fill()});g.restore();
+ /* Rosto: expressão, rubor e suor crescem com o esforço e (0 a 1) */
+ const e=P.e||0,X=hd[0],Y=hd[1],ex=X+fd*5,ey=Y-2,mx=X+fd*5.5,my=Y+5.5,ln=(a,b,c,d)=>{g.moveTo(a,b);g.lineTo(c,d)};
+ g.save();g.fillStyle='#ebe6da';g.strokeStyle=ink;g.lineWidth=2.5;[[-9,2,12],[-12,12,8],[-9,21,7]].forEach(c=>{g.beginPath();g.arc(X+fd*c[0],Y+c[1],c[2],0,7);g.fill();g.stroke()});g.restore();
+ g.save();g.fillStyle='rgb('+Math.round(240+15*e)+','+Math.round(207-70*e)+','+Math.round(156-50*e)+')';g.strokeStyle=ink;g.lineWidth=3;g.beginPath();g.arc(X,Y,11,0,7);g.fill();g.stroke();g.fillStyle='#ebe6da';g.lineWidth=2.5;g.beginPath();g.arc(X,Y-5,11.5,Math.PI,2*Math.PI);g.closePath();g.fill();g.stroke();[[-10,1,6],[-9,9,5]].forEach(c=>{g.beginPath();g.arc(X+fd*c[0],Y+c[1],c[2],0,7);g.fill();g.stroke()});g.fillStyle=g.strokeStyle=ink;g.lineWidth=2;g.lineCap='round';
+ if(e>=.78){g.beginPath();ln(ex-fd*2.5,ey-3,ex+fd*2,ey);ln(ex+fd*2,ey,ex-fd*2.5,ey+3);g.stroke()}else if(e>=.5){g.beginPath();ln(ex-2.5,ey,ex+2.5,ey);g.stroke()}else{g.beginPath();g.arc(ex,ey,e>.25?1.6:1.9,0,7);g.fill()}
+ if(e>=.25){g.lineWidth=2.2;g.beginPath();ln(ex-fd*3.5,ey-5-e*2,ex+fd*3.5,ey-4+e*2.5);g.stroke();g.lineWidth=2}
+ g.beginPath();
+ if(e<.25){g.moveTo(mx-fd*3.5,my-.5);g.quadraticCurveTo(mx,my+3,mx+fd*3.5,my-.5);g.stroke()}
+ else if(e<.5){ln(mx-3.5,my,mx+3.5,my);g.stroke()}
+ else if(e<.78){g.fillStyle='#fff';g.roundRect(mx-5,my-2.5,10,5,2);g.fill();g.stroke();g.beginPath();ln(mx-5,my,mx+5,my);ln(mx,my-2.5,mx,my+2.5);g.stroke()}
+ else{g.fillStyle='#7a1f2b';g.beginPath();g.ellipse(mx,my+1,4.5,3.5+2.5*Math.abs(Math.sin(S.t*18)),0,0,7);g.fill();g.stroke();g.strokeStyle='#ef3b36';g.beginPath();ln(X-fd*4,Y-9,X-fd*1,Y-7);ln(X-fd*3,Y-12,X-fd*2,Y-6);g.stroke()}
+ if(e>.2){g.fillStyle='#4fb3ff';g.strokeStyle=ink;g.lineWidth=1.3;for(let n=0,N=Math.ceil(e*6);n<N;n++){const q=(S.t*(1.2+e)+n*.37)%1,x=X-fd*(7+(n%3)*5),y=Y-12+q*(26+e*8);g.globalAlpha=1-q*q;g.beginPath();g.moveTo(x,y-4.5);g.quadraticCurveTo(x+3.4,y+1,x,y+3);g.quadraticCurveTo(x-3.4,y+1,x,y-4.5);g.fill();g.stroke()}g.globalAlpha=1;
+  if(e>.7)for(let n=0;n<4;n++){const q=(S.t*2.2+n*.25)%1;g.globalAlpha=1-q;g.beginPath();g.arc(X-fd*(12+q*26),Y-8-q*12+q*q*34,2.2,0,7);g.fill()}g.globalAlpha=1}
+ g.restore();
+ limb(lp[0],'#f4f1e8',8+4*mu);shoe(lp[0][2]);
+ if(P.rp){g.save();g.lineCap='round';g.strokeStyle=ink;g.lineWidth=6;g.beginPath();g.moveTo(P.rp[0],P.rp[1]);g.lineTo(A0[1][0],A0[1][1]);g.stroke();g.strokeStyle='#c8963e';g.lineWidth=3;g.stroke();g.restore()}
+ limb([sh,A0[0],A0[1]],P.col,7+6*mu);if(mu>.1){const bx2=(sh[0]+A0[0][0])/2,by2=(sh[1]+A0[0][1])/2-3-2*mu;g.save();g.fillStyle=P.col;g.strokeStyle=ink;g.lineWidth=2.2;g.beginPath();g.arc(bx2,by2,2.5+6*mu,0,7);g.fill();g.stroke();g.restore()}hand(A0[1])}
+/* Manequim voador: corpo girando, braços e pernas em estrela, trajetória parabólica */
+function star(px,py,rot,t,col){g.save();g.translate(px,py);g.rotate(rot);const w=Math.sin(t*14)*.18,sk='#f0cf9c',sd='#d6b27c',ink='#14223a';
+ [[-1,sd],[1,sk]].forEach(([s,c])=>{const a=s*(.95+w),d=[Math.sin(a),-Math.cos(a)],b=s*(.5-w),e=[Math.sin(b),Math.cos(b)];limb([[0,-18],[d[0]*23,-18+d[1]*23],[d[0]*46,-18+d[1]*46]],col,7);limb([[0,18],[e[0]*26,18+e[1]*26],[e[0]*52,18+e[1]*52]],s>0?'#f4f1e8':'#cfc9b8',8)});
+ limb([[0,18],[0,-18]],col,13);g.fillStyle='#ebe6da';g.strokeStyle=ink;g.lineWidth=3;g.beginPath();g.arc(0,-31,16,0,7);g.fill();g.stroke();g.fillStyle=sk;g.beginPath();g.arc(0,-30,10.5,0,7);g.fill();g.stroke();g.lineWidth=2;g.beginPath();[-4.5,4.5].forEach(x=>{g.moveTo(x-2.5,-35.5);g.lineTo(x+2.5,-30.5);g.moveTo(x+2.5,-35.5);g.lineTo(x-2.5,-30.5)});g.stroke();g.beginPath();g.arc(0,-25,2.8,0,7);g.stroke();g.restore()}
+const rkG=()=>{const th=(p.th||0)*D;return{th,RL:Math.max(54,Math.min(110,W*.14)),TL:112}};
+let PPM=60;
+function rkAhead(o){const q=rkG();return o.w/2+q.RL*Math.cos(q.th)+26+q.TL+14}
+function device(i,fx,cx,gy,o,md){S.ag=S.ag||[];const A=S.ag[i]=S.ag[i]||{},act=Math.abs(fx)>1e-3,f01=act?Math.min(1,Math.sqrt(Math.abs(fx)/200)):0,ink='#14223a';if(act)A.pd=fx>0?1:-1;const pd=A.pd||(i?-1:1),w=o.w;
+ const{th,RL,TL}=rkG(),ayh=Math.max(6,Math.min(o.h*.5,40)),fx0=cx+pd*w/2,Hu=RL*Math.cos(th),Hy=ayh+RL*Math.sin(th),uq=Hu+26,Qy=Math.max(22,Math.min(54,Hy-4)),W2=(u)=>fx0+pd*u,Y2=(y)=>gy-y;
+ g.save();g.lineJoin='round';g.lineCap='round';
+ g.fillStyle='rgba(20,34,58,.16)';g.beginPath();g.ellipse(W2(uq+TL/2),gy+3,TL*.55,4,0,0,7);g.fill();
+ /* corpo (coordenadas locais: u para frente, y para cima) */
+ g.save();g.translate(fx0,gy);g.scale(pd,-1);g.strokeStyle=ink;g.lineWidth=2.5;
+ const rr=(a,b,c,d,r,col)=>{g.fillStyle=col;g.beginPath();g.roundRect(uq+a,b,c-a,d-b,r);g.fill();g.stroke()};
+ rr(6,14,112,30,3,'#4a525e');rr(60,28,110,54,6,'#2e9d4e');rr(8,28,56,76,4,'#2e9d4e');rr(2,74,62,82,3,'#23803d');
+ rr(15,40,49,68,3,'#cfe9ff');g.beginPath();g.moveTo(uq+32,40);g.lineTo(uq+32,68);g.stroke();
+ rr(98,54,103,74,1.5,'#8c96a6');rr(95,72,106,77,2,'#4a525e');
+ rr(64,46,104,50,1,'#ffd21a');
+ g.restore();
+ /* lança e corda */
+ const Qx=W2(uq+14),Hx=W2(Hu),Hyy=Y2(Hy),Ax=fx0,Ay=Y2(ayh);
+ [[ink,9],['#7d8796',5]].forEach(([c,lw])=>{g.strokeStyle=c;g.lineWidth=lw;g.beginPath();g.moveTo(Qx,Y2(Qy));g.lineTo(Hx,Hyy);g.stroke()});
+ g.fillStyle='#e8edf4';g.strokeStyle=ink;g.lineWidth=2.5;g.beginPath();g.arc(Hx,Hyy,5,0,7);g.fill();g.stroke();
+ const sag=act?0:16,mx=(Ax+Hx)/2,my=(Ay+Hyy)/2+sag;
+ [[ink,7],['#c79a5b',3.5]].forEach(([c,lw])=>{g.strokeStyle=c;g.lineWidth=lw;g.beginPath();g.moveTo(Ax,Ay);g.quadraticCurveTo(mx,my,Hx,Hyy);g.stroke()});
+ g.fillStyle='#c79a5b';g.strokeStyle=ink;g.lineWidth=2;g.beginPath();g.arc(Ax,Ay,3,0,7);g.fill();g.stroke();
+ /* rodas */
+ [[30,24,24],[90,15,15]].forEach(([u,y,r])=>{const x=W2(uq+u),yy=Y2(y),ang=S.x*PPM/r;g.save();g.translate(x,yy);g.rotate(ang);g.fillStyle='#23262e';g.strokeStyle=ink;g.lineWidth=2.5;g.beginPath();g.arc(0,0,r,0,7);g.fill();g.stroke();
+  g.fillStyle='#ffd21a';g.beginPath();g.arc(0,0,r*.5,0,7);g.fill();g.stroke();g.lineWidth=2;for(let k=0;k<4;k++){g.rotate(Math.PI/4);g.beginPath();g.moveTo(-r*.5,0);g.lineTo(r*.5,0);g.stroke()}g.restore()});
+ /* fumaça do escapamento: mais forte com o esforço */
+ if(act){const n=Math.ceil(2+4*f01);for(let k=0;k<n;k++){const ph=((S.t*1.3+k/n+i*.37)%1),ex=uq+100.5-ph*34,ey=78+ph*42,r=3+ph*(6+4*f01);g.globalAlpha=(1-ph)*(.45+.45*f01);g.fillStyle=f01>.6?'#4a525e':'#a9b3c2';g.beginPath();g.arc(W2(ex),Y2(ey),r,0,7);g.fill()}g.globalAlpha=1}
+ g.restore()}
+function agent(i,fx,cx,gy,ppm,cam,o,md,dif){if(md>=3)return device(i,fx,cx,gy,o,md);S.ag=S.ag||[];const A=S.ag[i]=S.ag[i]||{ph:0},act=Math.abs(fx)>1e-3,ef=act?Math.sqrt(Math.min(1,Math.abs(fx)/200))*(.4+.6*(dif||0)):0;if(act)A.pd=fx>0?1:-1;A.pd=A.pd||(i?-1:1);
+ if(!act&&md==2&&!A.fly&&A.hx!=null&&S.v*A.pd>.2&&(cx+A.pd*o.w/2-(A.hx-cam)*ppm)*A.pd>=-10)A.fly={t0:S.t,x:A.hx,vx:A.pd*(14+1.5*Math.abs(S.v)),vy:6+.3*Math.abs(S.v)};
+ if(A.fly){const Z=A.fly,tt=S.t-Z.t0;star((Z.x+Z.vx*tt-cam)*ppm,gy-(.8+Z.vy*tt-4.9*tt*tt)*ppm,A.pd*11*tt,S.t,i?'#7a2f3a':'#5a3d2b');
+  if(tt<.7){g.save();g.globalAlpha=1-tt/.7;g.font='800 '+Math.round(24+tt*30)+'px Fredoka,sans-serif';g.textAlign='center';g.lineWidth=5;g.strokeStyle='#14223a';g.fillStyle='#ffd21a';g.strokeText('POW!',(Z.x-cam)*ppm,gy-95);g.fillText('POW!',(Z.x-cam)*ppm,gy-95);g.restore()}return}
+ const pd=A.pd,pl=md==2,fd=pl?-pd:pd,ld=pl?pd:fd,k=ef,b=act?Math.min(1,Math.abs(S.v)/.5):0,phi=act?.2+.5*k+.2*b:.05,w=o.w;let hx,T=null,rp=null;
+ if(act){const hxT=pl?cx+pd*(w/2+55):cx-pd*w/2;T=[hxT,gy-(pl?62:Math.max(20,Math.min(66,o.h*.7)))];if(pl)rp=[cx+pd*w/2,gy-o.h*.5];hx=hxT-fd*26-ld*36*Math.sin(phi);const dS=Math.max(0,S.t-(A.lt??S.t));A.lt=S.t;A.ph+=Math.min(24,2*Math.PI*Math.abs(S.v)/1.4)*dS*(pl?-1:1);A.hx=cam+hx/ppm}
+ else{if(A.hx==null)A.hx=cam+(pl?cx+pd*(w/2+70):cx-pd*(w/2+34))/ppm;hx=(A.hx-cam)*ppm}
+ const dm=Math.max(0,S.t-(A.mt??S.t));A.mt=S.t;A.mu=(A.mu||0)+(ef-(A.mu||0))*Math.min(1,dm*2.5);man(hx,gy,fd,ld,T,{mu:A.mu,e:ef,bk:-pd,ph:A.ph,b,A:.4+.45*Math.min(1,Math.abs(S.v)/5),phi,act,k,rp,col:i?'#7a2f3a':'#5a3d2b'})}
+function vs(cx,cy,m,S,sc,sh){sh=sh||sc;(m.F||[]).forEach(v=>{if(!v[3])vec(cx,cy,v[0],v[1],C.F,v[2],sh)});if(m.W)vec(cx,cy,0,-m.W,C.P,'P',sc);if(m.N)vec(cx,cy,0,m.N,C.N,'N',sc);if(S.fr)vec(cx,cy,S.fr,0,C.f,'f',sh);if(Math.abs(m.M*S.a)>1e-3)vec(cx,cy-oh/2-16,m.M*S.a,0,C.R,'Fᵣ',sh,true)}
+const SF=[[.06,'Gelo','#cfeefc','#fff'],[.15,'Piso encerado','#e8c98f','#f6e2b8'],[.3,'Madeira','#b9824a','#9b6a38'],[.5,'Concreto','#a7adb5','#8c929a'],[.7,'Grama','#5cc15a','#3f9d44'],[.9,'Terra batida','#b08a5b','#8f6b3f'],[9,'Borracha','#4a4f5c','#2f333d']];
+const surf=u=>SF.find(s=>u<s[0]);
+function scene(cam,ppm,u){const dk=col.dk,gy=H*.72,sk=g.createLinearGradient(0,0,0,gy),o=cam*ppm;sk.addColorStop(0,dk?'#0b1f45':'#69b9ff');sk.addColorStop(1,dk?'#2a4a78':'#e6f6ff');g.fillStyle=sk;g.fillRect(0,0,W,H);
+ g.fillStyle=dk?'#e9efff':'#ffd84a';g.beginPath();g.arc(Math.max(58,W*.18),64,24,0,7);g.fill();
+ g.fillStyle=dk?'#5b7aa8':'#fff';[[60,40],[330,66],[620,34],[900,58]].forEach(([x0,y0])=>{const x=((x0-o*.12)%(W+200)+W+200)%(W+200)-100;[[0,0,22],[24,-8,18],[-24,2,16],[44,3,14]].forEach(c=>{g.beginPath();g.arc(x+c[0],y0+c[1],c[2],0,7);g.fill()})});
+ g.fillStyle=u<.06?'#e4f3fb':u<.5?'#9db4cf':u<.7?'#6fbf73':'#c9a97a';if(dk)g.globalAlpha=.7;g.beginPath();g.moveTo(0,gy);for(let x=0;x<=W;x+=20)g.lineTo(x,gy-34-26*Math.sin((x+o*.25)/90)-14*Math.sin((x+o*.25)/37));g.lineTo(W,gy);g.fill();g.globalAlpha=1}
+function ground(gy,cam,ppm,u){const s=surf(u),i=SF.indexOf(s),o=cam*ppm;g.fillStyle=s[2];g.fillRect(0,gy,W,H-gy);g.fillStyle=g.strokeStyle=s[3];g.lineWidth=2;
+ for(let x=-((o%22+22)%22),j=Math.floor(o/22);x<W;x+=22,j++){const r=Math.abs(Math.sin(j*12.9+i)),y=gy+14+r*(H-gy-20);
+  if(i==0)g.fillRect(x,y,10,2);else if(i==1)g.fillRect(x,gy+16+((j%3+3)%3)*12,18,2);else if(i==2){if(j%3==0)g.fillRect(x,gy,2,H-gy)}else if(i==3||i==5)g.fillRect(x+r*10,y,3,3);
+  else if(i==4){g.beginPath();g.moveTo(x,gy);g.lineTo(x+3,gy-6-r*5);g.lineTo(x+6,gy);g.fill();g.fillRect(x+r*8,y,2,5)}else{g.beginPath();g.moveTo(x,gy+10);g.lineTo(x+11,gy+22);g.lineTo(x+22,gy+10);g.stroke()}}
+ g.fillStyle='#14223a';g.fillRect(0,gy,W,4);return s}
+function dFlat(m){PPM=W/(W<600?10.5:14);const gy=H*.72,vw=W<600?10.5:14,ppm=W/vw,o=OB[p.obj],rk=+$('#ag').value===3?rkAhead(o):0,ox=Math.max(W<600?3.9:2.4,rk?(rk+12)/ppm:0),thr=rk?Math.max(.5,(W-rk-12)/ppm-ox):.4*vw,bx=ox+S.x,cam=Math.min(0,bx-ox)+Math.max(0,bx-ox-thr),u=p.ms??p.mu??0;scene(cam,ppm,u);const s=ground(gy,cam,ppm,u);oh=o.h;
+ 
+ const cx=(bx-cam)*ppm,md=+$('#ag').value;drawObj(p.obj,cx,gy,1);if(md&&m.F.length&&(md===3||m.F.every(v=>!v[1]))){const dif=Math.min(1,.5*Math.min(1,p.m/55)+.5*Math.min(1,m.ms*m.N/150));m.F.forEach((v,i)=>agent(i,v[0],cx,gy,ppm,cam,o,md,dif))};{const rp=m.F.some(v=>v[3]),sc=85/m.W,sh0=Math.min(sc,260/Math.max(1,m.ex)),sh=rp?Math.max(sh0,100/Math.max(1,m.ex)):sh0;vs(cx,gy-o.h/2,m,S,sc,sh);if(rp)m.F.forEach(v=>{const pd=Math.sign(v[0]);if(!pd)return;const qx=cx+pd*o.w/2,qy=gy-Math.max(6,Math.min(o.h*.5,40));vec(qx,qy,v[0],v[1],C.F,'T',sh);vec(qx,qy,v[0],0,C.F,'T'+(m.F.length>1?(v[0]>0?'₁':'₂'):'')+'x',sh,true);vec(qx,qy,0,v[1],C.F,'T'+(m.F.length>1?(v[0]>0?'₁':'₂'):'')+'y',sh,true)})}
+ g.font='700 13px Fredoka,sans-serif';const t='Superfície: '+s[1]+' · μe = '+f(u);g.fillStyle='#fffd';g.beginPath();g.roundRect(10,H-36,g.measureText(t).width+16,26,13);g.fill();g.fillStyle='#14223a';g.fillText(t,18,H-18)}
+function dInc(m){
+ const th=m.th,L=5,ppm=Math.min(W*.6/(L*Math.cos(th)),(H-90)/(L*Math.sin(th)+.5),70),x0=(W-L*Math.cos(th)*ppm)/2,yb=H-30,y0=yb-L*Math.sin(th)*ppm,c=Math.cos(th),s=Math.sin(th);
+ g.fillStyle=col.ink;g.beginPath();g.moveTo(x0,y0);g.lineTo(x0+L*c*ppm,yb);g.lineTo(x0,yb);g.closePath();g.globalAlpha=.85;g.fill();g.globalAlpha=1;
+ g.strokeStyle='#ffc21a';g.lineWidth=3;g.beginPath();g.arc(x0+L*c*ppm,yb,34,Math.PI,Math.PI+th);g.stroke();g.fillStyle=col.ink;g.fillText('θ='+f(th/D,0)+'°',x0+L*c*ppm-90,yb-6);
+ const d=.4+S.x,kk=1.6,hh=OB[p.obj].h*kk,px=x0+d*c*ppm,py=y0+d*s*ppm;
+ g.save();g.translate(px,py);g.rotate(th);drawObj(p.obj,0,0,kk);g.restore();
+ const cx=px+s*hh/2,cy=py-c*hh/2,sc=70/m.ref;
+ const u=[c,-s],n=[s,c],P=p.m*G,fa=S.fr;
+ vec(cx,cy,0,-P,C.P,'P',sc);vec(cx,cy,m.N*n[0],m.N*n[1],C.N,'N',sc);vec(cx,cy,fa*u[0],fa*u[1],C.f,'f',sc);
+ vec(cx,cy,m.Fd*u[0],m.Fd*u[1],C.P,'P∥',sc,true);vec(cx,cy,-m.N*n[0],-m.N*n[1],C.P,'P⊥',sc,true);
+ if(Math.abs(m.M*S.a)>1e-3)vec(cx,cy,m.M*S.a*u[0],m.M*S.a*u[1],C.R,'Fᵣ',sc,true)}
+function dAtw(m){
+ const cx=W/2,py=40,ppm=60,t0=190,bw=50,sc=60/m.ref,sh=true;
+ g.fillStyle=col.ink;g.beginPath();g.arc(cx,py,20,0,7);g.fill();g.fillStyle=col.fi;g.beginPath();g.arc(cx,py,6,0,7);g.fill();
+ const T=p.m1*(G+S.a),y1=t0-S.x*ppm,y2=t0+S.x*ppm;g.strokeStyle=col.ink;g.lineWidth=3;g.beginPath();g.moveTo(cx-20,py);g.lineTo(cx-20,y1);g.moveTo(cx+20,py);g.lineTo(cx+20,y2);g.stroke();
+ blk(cx-20,y1+bw,bw,bw,'#2f7bff','m₁');blk(cx+20,y2+bw,bw,bw,'#ff9f1a','m₂');
+ if(sh)[[cx-20,y1+bw/2,p.m1],[cx+20,y2+bw/2,p.m2]].forEach(b=>{vec(b[0],b[1],0,-b[2]*G,C.P,'P',sc);vec(b[0],b[1],0,T,C.T,'T',sc)})}
+function dTab(m,three){
+ const xe=W*.7,ty=120,h=44,lim=m.lim[1],ppm=Math.min(55,(xe-(three?190:140))/lim),xs=xe-8-(three?96:22)-lim*ppm,sc=60/m.ref,sh=true;
+ g.fillStyle=col.ink;g.fillRect(14,ty,xe-14,16);g.beginPath();g.arc(xe,ty-6,16,0,7);g.fill();g.fillStyle=col.fi;g.beginPath();g.arc(xe,ty-6,5,0,7);g.fill();
+ const ax=xs+S.x*ppm,bxx=ax+74,last=three?bxx:ax,y2=ty+34+S.x*ppm;
+ g.strokeStyle=col.ink;g.lineWidth=3;g.beginPath();g.moveTo(last+22,ty-22);g.lineTo(xe,ty-22);g.moveTo(xe+16,ty-6);g.lineTo(xe+16,y2);if(three){g.moveTo(ax+22,ty-22);g.lineTo(bxx-22,ty-22)}g.stroke();
+ blk(ax,ty,44,h,'#2f7bff',three?'A':'m₁');if(three)blk(bxx,ty,44,h,'#6a5bff','B');blk(xe+16,y2+h,44,h,'#ff9f1a',three?'C':'m₂');
+ if(!sh)return;const m3=three?p.m3:p.m2,mt=three?p.m1+p.m2:p.m1,T2=m3*(G-S.a),T1=p.m1*(S.a-S.fr/mt);
+ const cy=ty-22;vec(last,cy,T2,0,C.T,'T',sc);vec(xe+16,y2+h/2,0,-m3*G,C.P,'P',sc);vec(xe+16,y2+h/2,0,T2,C.T,'T',sc);
+ vec(ax,cy,0,-p.m1*G,C.P,'P',sc);vec(ax,cy,0,p.m1*G,C.N,'N',sc);
+ if(three){vec(ax,cy,T1,0,C.T,'T₁',sc);vec(bxx,cy,-T1,0,C.T,'T₁',sc);vec(bxx,cy,T2,0,C.T,'T₂',sc);vec(bxx,cy,S.fr*p.m2/mt,0,C.f,'f',sc);vec(ax,cy+16,S.fr*p.m1/mt,0,C.f,'f',sc)}else vec(ax,cy,S.fr,0,C.f,'f',sc)}
+function dGal(m){
+ const al=m.al,be=m.be,ta=Math.tan(al),tb=Math.tan(be),sa=Math.sin(al),ca=Math.cos(al),sb=Math.sin(be),cb=Math.cos(be),hm=p.H,gh=H-52,
+ ppm=Math.min(W*.34/(hm/ta),(gh-70)/hm,110),vx0=W*.4,L=S.x<0,bw=L?S.x*ca:S.x*cb,cam=Math.max(0,vx0+bw*ppm-W*.78),vx=vx0-cam,
+ X=u=>vx+u*ppm,Y=u=>gh-u*ppm,wr=(W-vx)/ppm+3,xl=-hm/ta,ink='#14223a',hl=(t,x,y,c)=>{g.lineWidth=3;g.strokeStyle='#fffd';g.strokeText(t,x,y);g.fillStyle=c||ink;g.fillText(t,x,y)};
+ g.save();g.lineJoin='round';g.lineCap='round';
+ g.fillStyle='#a7adb5';g.fillRect(0,gh,W,H-gh);
+ g.strokeStyle=ink;g.lineWidth=4;g.beginPath();g.moveTo(0,gh);g.lineTo(W,gh);g.stroke();
+ g.fillStyle='#d9b27c';
+ g.beginPath();g.moveTo(X(xl),Y(hm));g.lineTo(X(0),gh);g.lineTo(X(xl),gh);g.closePath();g.fill();
+ if(tb>1e-4){g.beginPath();g.moveTo(X(0),gh);g.lineTo(X(wr),Y(wr*tb));g.lineTo(X(wr),gh);g.closePath();g.fill()}
+ g.beginPath();g.moveTo(X(xl),gh);g.lineTo(X(xl),Y(hm));g.lineTo(X(0),gh);g.lineTo(X(wr),Y(wr*tb));g.stroke();
+ g.fillStyle=g.strokeStyle=ink;g.font='600 11px Fredoka,sans-serif';g.textAlign='center';
+ for(let k=Math.ceil(-vx/ppm);k<=Math.floor((W-vx)/ppm);k++){const x=X(k);g.lineWidth=k%5?1.5:2.5;g.beginPath();g.moveTo(x,gh+4);g.lineTo(x,gh+(k%5?10:15));g.stroke();if(k%5==0&&k>=0)g.fillText(k+' m',x,gh+29)}
+ g.setLineDash([8,6]);g.strokeStyle='#ef3b36';g.lineWidth=2.5;g.beginPath();g.moveTo(0,Y(hm));g.lineTo(W,Y(hm));g.stroke();g.setLineDash([]);
+ g.font='700 12px Fredoka,sans-serif';g.textAlign='left';const t0='altura inicial h₀ = '+f(hm)+' m',tw=g.measureText(t0).width+16;g.fillStyle='#fffd';g.beginPath();g.roundRect(8,Y(hm)-27,tw,22,11);g.fill();g.fillStyle='#c0261f';g.fillText(t0,16,Y(hm)-11);
+ if(tb>1e-4&&X(hm/tb)<W+10){g.strokeStyle='#ef3b36';g.lineWidth=3;g.beginPath();g.arc(X(hm/tb),Y(hm),7,0,7);g.stroke()}
+ if((S.hm||0)>.002&&tb>1e-4){const fx=X(S.hm/tb),fy=Y(S.hm);g.strokeStyle=ink;g.lineWidth=3;g.beginPath();g.moveTo(fx,fy);g.lineTo(fx,fy-34);g.stroke();g.fillStyle='#1fa35a';g.beginPath();g.moveTo(fx,fy-34);g.lineTo(fx+22,fy-27);g.lineTo(fx,fy-20);g.closePath();g.fill();g.stroke();g.font='700 12px Fredoka,sans-serif';g.textAlign='center';hl('h máx = '+f(S.hm)+' m',fx,fy-40)}
+ g.strokeStyle='#ffc21a';g.lineWidth=3;g.beginPath();g.arc(X(0),gh,38,Math.PI,Math.PI+al);g.stroke();if(be>1e-4){g.beginPath();g.arc(X(0),gh,52,-be,0);g.stroke()}
+ g.font='700 12px Fredoka,sans-serif';g.textAlign='center';hl('α='+f(al/D,0)+'°',X(0)+62*Math.cos(Math.PI+al/2),gh+62*Math.sin(Math.PI+al/2)+4);hl('β='+f(be/D,0)+'°',X(0)+74*Math.cos(-be/2)+(be>1e-4?0:30),gh+74*Math.sin(-be/2)-(be>1e-4?0:12)+4);
+ const s0=S.x,sx=L?s0*ca:s0*cb,sy=L?-s0*sa:s0*sb,nx=L?sa:-sb,ny=L?-ca:-cb,r=13,bx=X(sx)+r*nx,by=Y(sy)+r*ny;
+ g.save();g.translate(bx,by);g.rotate(s0*ppm/r);g.fillStyle='#ef3b36';g.strokeStyle=ink;g.lineWidth=3;g.beginPath();g.arc(0,0,r,0,7);g.fill();g.stroke();g.fillStyle='#fff';g.beginPath();g.moveTo(0,0);g.arc(0,0,r-1.5,0,Math.PI/2.2);g.closePath();g.fill();g.beginPath();g.moveTo(0,0);g.arc(0,0,r-1.5,Math.PI,Math.PI*1.45);g.closePath();g.fill();g.restore();
+ g.font='700 12px Fredoka,sans-serif';g.textAlign='center';hl(f(p.m,1)+' kg',bx,by-r-9);
+ const sc=55/m.W,u=L?[ca,-sa]:[cb,sb],nw=L?[sa,ca]:[-sb,cb];
+ vec(bx,by,0,-m.W,C.P,'P',sc);vec(bx,by,m.N*nw[0],m.N*nw[1],C.N,'N',sc);if(S.fr)vec(bx,by,S.fr*u[0],S.fr*u[1],C.f,'f',sc);
+ const Fr=m.M*S.a;if(Math.abs(Fr)>1e-3)vec(bx,by,Fr*u[0],Fr*u[1],C.R,'Fᵣ',sc,true);
+ g.font='700 13px Fredoka,sans-serif';g.textAlign='left';const t1=p.mu>0?'Com atrito: μ = '+f(p.mu):'Sem atrito (ideal de Galileu)',w1=g.measureText(t1).width+16;g.fillStyle='#fffd';g.beginPath();g.roundRect(10,10,w1,26,13);g.fill();g.fillStyle=ink;g.fillText(t1,18,28);
+ g.restore()}
+function tut(i){const e=E[cur],T=$('#tut');$('#ag').parentElement.style.display=e.kind==='gal'?'none':'';
+ if(!e.tut){T.hidden=true;reset();return}
+ const q=e.tut[i],n=e.tut.length,o=Object.assign({},e.tutD,q.set);
+ Object.keys(o).forEach(k=>{p[k]=o[k];$('#ctl').querySelectorAll('[data-k="'+k+'"]').forEach(x=>x.value=o[k])});
+ T.hidden=false;T.innerHTML='<div class="tl">TUTORIAL · PASSO '+(i+1)+' DE '+n+'</div><h3>'+q.t+'</h3>'+(q.txt?'<p>'+q.txt+'</p>':'')
+  +[['pre','Preveja','#ff7a1a'],['do','Faça','#1fa35a'],['obs','Observe','#2f7bff']].filter(z=>q[z[0]]).map(z=>'<div class="ln"><span class="tg" style="background:'+z[2]+'">'+z[1]+'</span>'+q[z[0]]+'</div>').join('')
+  +'<div class="r"><button id="tp"'+(i?'':' disabled')+'>◀ Anterior</button><div class="dots">'+e.tut.map((z,k)=>'<i'+(k===i?' class="on"':'')+'></i>').join('')+'</div><button class="go" id="tn">'+(i<n-1?'Próximo ▶':'↺ Recomeçar')+'</button></div>';
+ $('#tp').onclick=()=>tut(i-1);$('#tn').onclick=()=>tut(i<n-1?i+1:0);reset()}
+function draw(){
+ const e=E[cur],m=e.M(p,S.t);[W,H]=fit(cv,g);const cs=getComputedStyle(document.body);col={ink:cs.getPropertyValue('--ink').trim()||'#14223a',fi:cs.getPropertyValue('--fi').trim()||'#eef6fb',dk:cs.getPropertyValue('--bg').trim()==='#0d1a30'};
+ g.clearRect(0,0,W,H);if(e.kind!=='flat')scene(0,0,.4);
+ ({flat:()=>dFlat(m),inc:()=>dInc(m),atw:()=>dAtw(m),tab:()=>dTab(m),tab3:()=>dTab(m,1),gal:()=>dGal(m)})[e.kind]();
+ dynG(m);ins(m);fres(m);$('#acc').innerHTML='<span>Aceleração</span><b>a = '+f(S.a)+' m/s²</b>';
+ 
+ if(!$('#grs').hidden)drawGr()}
+function lcd(cx,y,t,X,ra){X=X||gi;X.save();X.font='800 10px Orbitron,"Courier New",monospace';const w=Math.max(58,X.measureText(t).width+16),x=ra?cx-w:cx-w/2,q=X.createLinearGradient(0,y,0,y+19);q.addColorStop(0,'#06140e');q.addColorStop(1,'#123423');X.fillStyle=q;X.strokeStyle='#14223a';X.lineWidth=2.5;X.beginPath();X.roundRect(x,y,w,19,6);X.fill();X.stroke();X.strokeStyle='rgba(255,255,255,.14)';X.lineWidth=1;X.beginPath();X.moveTo(x+5,y+3);X.lineTo(x+w-5,y+3);X.stroke();X.fillStyle='#5dffa0';X.shadowColor='#1fd46a';X.shadowBlur=7;X.textAlign='center';X.fillText(t,x+w/2,y+13.5);X.restore()}
+function ttl(cx,y,t,c){gi.save();gi.font='700 12px Fredoka,sans-serif';const w=gi.measureText(t).width+22;gi.fillStyle=c;gi.strokeStyle=col.ink;gi.lineWidth=2;gi.beginPath();gi.roundRect(cx-w/2,y,w,19,10);gi.fill();gi.stroke();gi.fillStyle='#fff';gi.textAlign='center';gi.fillText(t,cx,y+14);gi.restore()}
+function steel(cx,cy,r,c0,c1,c2){const q=gi.createLinearGradient(cx-r,cy-r,cx+r,cy+r);q.addColorStop(0,c0);q.addColorStop(.5,c1);q.addColorStop(1,c2);gi.fillStyle=q;gi.strokeStyle='#14223a';gi.lineWidth=3;gi.beginPath();gi.arc(cx,cy,r,0,7);gi.fill();gi.stroke()}
+function hub(cx,cy,c){const q=gi.createRadialGradient(cx-2,cy-2,1,cx,cy,7);q.addColorStop(0,'#fff');q.addColorStop(1,c);gi.fillStyle=q;gi.strokeStyle='#14223a';gi.lineWidth=2;gi.beginPath();gi.arc(cx,cy,6,0,7);gi.fill();gi.stroke()}
+function shine(cx,cy,r,a){gi.strokeStyle='rgba(255,255,255,'+a+')';gi.lineWidth=3;gi.lineCap='round';gi.beginPath();gi.arc(cx,cy,r,1.12*Math.PI,1.42*Math.PI);gi.stroke()}
+function needle(cx,cy,ang,len,c){gi.save();gi.translate(cx,cy);gi.rotate(ang);gi.shadowColor=c;gi.shadowBlur=6;gi.fillStyle=c;gi.beginPath();gi.moveTo(-len*.2,-2.2);gi.lineTo(len,-.7);gi.lineTo(len,.7);gi.lineTo(-len*.2,2.2);gi.closePath();gi.fill();gi.restore()}
+/* Cronômetro: botões, moldura dourada, mostrador creme, arco de progresso e ponteiro */
+function clock(cx,cy,r,t){const ink='#14223a',rf=r*.84,X=u=>u/60*2*Math.PI-Math.PI/2,tt=((t%60)+60)%60;gi.save();gi.lineCap='round';
+ gi.fillStyle=ink;gi.beginPath();gi.roundRect(cx-7,cy-r-13,14,14,3);gi.fill();gi.fillStyle='#ff7a1a';gi.beginPath();gi.roundRect(cx-5,cy-r-11,10,6,2);gi.fill();
+ gi.save();gi.translate(cx,cy);gi.rotate(Math.PI/4);gi.fillStyle=ink;gi.beginPath();gi.roundRect(-5,-r-11,10,12,3);gi.fill();gi.fillStyle='#3ccf7e';gi.beginPath();gi.roundRect(-3.5,-r-9,7,5,2);gi.fill();gi.restore();
+ steel(cx,cy,r,'#fff0a8','#ffc21a','#c98400');
+ const fc=gi.createRadialGradient(cx-rf*.3,cy-rf*.35,rf*.1,cx,cy,rf);fc.addColorStop(0,'#fff');fc.addColorStop(1,'#efe6cc');gi.fillStyle=fc;gi.lineWidth=2.5;gi.beginPath();gi.arc(cx,cy,rf,0,7);gi.fill();gi.stroke();
+ gi.lineWidth=4.5;gi.strokeStyle='rgba(20,34,58,.1)';gi.beginPath();gi.arc(cx,cy,rf*.91,0,7);gi.stroke();
+ if(tt>.02){gi.strokeStyle='#9a4dff';gi.beginPath();gi.arc(cx,cy,rf*.91,X(0),X(tt));gi.stroke()}
+ gi.fillStyle=gi.strokeStyle=ink;gi.font='700 10px Fredoka,sans-serif';gi.textAlign='center';
+ for(let k=0;k<60;k++){const a=X(k),c=Math.cos(a),s=Math.sin(a),M=k%5==0,i=rf*(M?.74:.8);gi.lineWidth=M?2.2:1.2;gi.beginPath();gi.moveTo(cx+c*i,cy+s*i);gi.lineTo(cx+c*rf*.85,cy+s*rf*.85);gi.stroke();if(k%10==0)gi.fillText(k,cx+c*rf*.6,cy+s*rf*.6+3.5)}
+ needle(cx,cy,X(tt),rf*.78,'#ef3b36');hub(cx,cy,'#ffc21a');gi.save();gi.fillStyle=ink;gi.font='700 '+Math.max(9,Math.round(rf*.2))+'px Fredoka,sans-serif';gi.textAlign='center';gi.fillText(f(t)+' s',cx,cy+rf*.4);gi.restore();shine(cx,cy,rf*.96,.7);gi.restore()}
+/* Velocímetro / acelerômetro: mostrador escuro, arco colorido a partir do zero, ponteiro com brilho */
+function gauge(cx,cy,r,v,lim,un,c1){const rf=r*.86,a0=5*Math.PI/6,sw=4*Math.PI/3,X=u=>a0+(u+lim)/(2*lim)*sw,vc=Math.min(lim,Math.max(-lim,v));gi.save();gi.lineCap='round';
+ steel(cx,cy,r,'#f4f8ff','#9fb1c8','#56677f');
+ const fc=gi.createRadialGradient(cx,cy-rf*.2,rf*.1,cx,cy,rf);fc.addColorStop(0,'#2b4474');fc.addColorStop(1,'#0b1428');gi.fillStyle=fc;gi.strokeStyle='#14223a';gi.lineWidth=2.5;gi.beginPath();gi.arc(cx,cy,rf,0,7);gi.fill();gi.stroke();
+ gi.strokeStyle='rgba(255,255,255,.12)';gi.lineWidth=7;gi.beginPath();gi.arc(cx,cy,rf*.82,a0,a0+sw);gi.stroke();
+ if(Math.abs(vc)>lim*.004){gi.save();gi.strokeStyle=gi.shadowColor=vc>0?c1:'#ffb14a';gi.shadowBlur=9;gi.beginPath();gi.arc(cx,cy,rf*.82,Math.min(X(0),X(vc)),Math.max(X(0),X(vc)));gi.stroke();gi.restore()}
+ gi.fillStyle=gi.strokeStyle='#cfe0ff';gi.font='700 9px Fredoka,sans-serif';gi.textAlign='center';
+ for(let k=0;k<=20;k++){const u=-lim+2*lim*k/20,a=X(u),c=Math.cos(a),s=Math.sin(a),M=k%5==0,i=rf*(M?.64:.68);gi.lineWidth=M?2:1.2;gi.beginPath();gi.moveTo(cx+c*i,cy+s*i);gi.lineTo(cx+c*rf*.72,cy+s*rf*.72);gi.stroke();if(M)gi.fillText(f(u,Number.isInteger(u)?0:1),cx+c*rf*.5,cy+s*rf*.5+3)}
+ needle(cx,cy,X(vc),rf*.7,'#ff6b3d');hub(cx,cy,'#9fb1c8');lcd(cx,cy+rf*.4,f(v)+' '+un);shine(cx,cy,rf*.95,.18);gi.restore()}
+/* Dinamômetro da cena (canto superior direito): marca a força resultante Fᵣ = M·a, com sinal.
+   Escala fixa de −300 N a +300 N: deformação = Fᵣ/300, direto, sem reescalar. Mola e ponteiro acompanham Fᵣ: esticam para Fᵣ > 0 (→) e comprimem para Fᵣ < 0 (←). */
+function dynG(m){if(W<600){g.save();g.translate(W-10,6);g.scale(.75,.75);g.translate(-(W-10),-6);dynG0(m);g.restore()}else dynG0(m)}
+function dynG0(m){const ink='#14223a',Fr=m.M*S.a,fs=300,e=Math.max(-1,Math.min(1,Fr/fs)),cw=Math.min(250,Math.max(190,W*.42)),x=W-cw-10,y=8,h=84,bw=cw-106,bh=44,bx=x+27,by=y+34,yc=by+bh/2,sx=bx+12,sw=bw-24,mid=sx+sw/2,pos=mid+e*sw/2,x2=bx+bw,yb=by+bh-16,d=Number.isInteger(fs)?0:1;
+ g.save();g.lineCap=g.lineJoin='round';
+ g.fillStyle='#fffe';g.strokeStyle=ink;g.lineWidth=3;g.beginPath();g.roundRect(x,y,cw,h,14);g.fill();g.stroke();
+ g.fillStyle='#ff7a1a';g.lineWidth=2;g.beginPath();g.roundRect(x+10,y+8,34,20,10);g.fill();g.stroke();g.font='700 13px Fredoka,sans-serif';g.fillStyle='#fff';g.textAlign='center';g.fillText('Fᵣ',x+27,y+23);
+ if(cw>=244){g.font='600 11px Fredoka,sans-serif';g.fillStyle=ink;g.textAlign='left';g.fillText('força resultante',x+50,y+22)}
+ {const fn='Fredoka,"Trebuchet MS",Arial,sans-serif',tx=f(Fr)+' N';g.font='700 16px '+fn;const bw2=Math.ceil(g.measureText('−300,00 N').width)+16,bx2=x+cw-10-bw2;g.fillStyle='#fff';g.strokeStyle=ink;g.lineWidth=2.5;g.beginPath();g.roundRect(bx2,y+6,bw2,24,8);g.fill();g.stroke();g.fillStyle=ink;g.textAlign='center';g.textBaseline='alphabetic';g.fillText(tx,bx2+bw2/2,y+23)}
+ const ring=q=>{g.strokeStyle=ink;g.lineWidth=5;g.beginPath();g.arc(q,yc,6,0,7);g.stroke();g.strokeStyle='#c3cfdf';g.lineWidth=2;g.stroke()};ring(bx-8);
+ const hg=g.createLinearGradient(0,by,0,by+bh);hg.addColorStop(0,'#fff');hg.addColorStop(.5,'#dfe8f3');hg.addColorStop(1,'#9fb1c8');g.fillStyle=hg;g.strokeStyle=ink;g.lineWidth=3;g.beginPath();g.roundRect(bx,by,bw,bh,13);g.fill();g.stroke();
+ g.fillStyle='#10223f';g.lineWidth=2;g.beginPath();g.roundRect(bx+5,by+5,bw-10,bh-10,8);g.fill();g.stroke();
+ g.fillStyle=g.strokeStyle='#cfe0ff';g.font='600 9px Fredoka,sans-serif';g.textAlign='center';
+ for(let k=0;k<=10;k++){const q=sx+k/10*sw,M=k%5==0;g.lineWidth=M?2:1.2;g.beginPath();g.moveTo(q,by+19);g.lineTo(q,by+(M?25:23));g.stroke();if(M)g.fillText(k==5?'0':(k?'+':'−')+f(fs,d),q,by+15)}
+ const gb=g.createLinearGradient(sx,0,sx+sw,0);gb.addColorStop(0,'#4aa3ff');gb.addColorStop(.5,'#3ccf7e');gb.addColorStop(1,'#ff6b3d');
+ g.fillStyle='rgba(255,255,255,.12)';g.beginPath();g.roundRect(sx,yb,sw,7,3.5);g.fill();
+ if(Math.abs(pos-mid)>1){g.fillStyle=gb;g.beginPath();g.roundRect(Math.min(mid,pos),yb,Math.abs(pos-mid),7,3.5);g.fill()}
+ g.strokeStyle='#fff';g.lineWidth=2.5;g.beginPath();g.moveTo(pos,by+17);g.lineTo(pos,by+bh-7);g.stroke();g.fillStyle='#ef3b36';g.beginPath();g.arc(pos,yb+3.5,4.5,0,7);g.fill();g.stroke();
+ const x0=x2+7,len=26+e*14,xe=x0+len,N=5;
+ g.fillStyle='#9fb1c8';g.strokeStyle=ink;g.lineWidth=2.5;g.beginPath();g.roundRect(x2-1,yc-6,8,12,3);g.fill();g.stroke();
+ g.beginPath();g.moveTo(x0,yc);for(let j=0;j<=N*12;j++){const t=j/(N*12),ph=t*N*2*Math.PI;g.lineTo(x0+len*t-3*Math.cos(ph)+3,yc+9*Math.sin(ph))}g.lineTo(xe+3,yc);
+ g.strokeStyle=ink;g.lineWidth=5;g.stroke();g.strokeStyle='#c3cfdf';g.lineWidth=2.2;g.stroke();ring(xe+13);g.restore()}
+function ins(m){const n=E[cur].mod===0&&!E[cur].acc?2:3,cols=ci.clientWidth<600?2:n,rows=Math.ceil(n/cols);ci.style.height=rows*184+'px';
+ const[w,h]=fit(ci,gi),cw=w/cols,ch=h/rows,r=Math.max(28,Math.min(cw/2-12,(ch-44)/2,66)),mx=k=>Math.max(1,...S.hist.map(q=>Math.abs(q[k]))),vm=nice(mx('v')),am=nice(mx('a')),
+ P=i=>{const q=Math.floor(i/cols),c=Math.min(cols,n-q*cols);return[(cols-c)*cw/2+(i%cols+.5)*cw,q*ch+(ch-2*r-38)/2+12+r]},ty=y=>y+r+8;
+ gi.clearRect(0,0,w,h);
+ let c=P(0);clock(c[0],c[1],r,S.t);ttl(c[0],ty(c[1]),'Cronômetro','#9a4dff');
+ c=P(1);gauge(c[0],c[1],r,S.v,vm,'m/s','#4aa3ff');ttl(c[0],ty(c[1]),'Velocímetro','#2f7bff');
+ if(n>2){c=P(2);gauge(c[0],c[1],r,S.a,am,'m/s²','#ff5a4f');ttl(c[0],ty(c[1]),'Acelerômetro','#ef3b36')}}
+function fres(m){const R=(E[cur].kind==='flat'?m.F.map(v=>[v[2],v[0]]):[[m.lab||'F motriz',m.Fd]]).concat(S.fr?[['f atrito',S.fr]]:[]),T=R.reduce((a,r)=>a+r[1],0),sg=x=>(x>1e-9?'+':x<-1e-9?'−':'')+f(Math.abs(x),1)+' N '+(x>1e-9?'→':x<-1e-9?'←':'');
+ if($('#fr'))$('#fr').innerHTML='<table>'+R.map(r=>'<tr><td>'+r[0]+'</td><td>'+sg(r[1])+'</td></tr>').join('')+'<tr class="tot"><td>Força resultante</td><td>'+sg(T)+'</td></tr></table><div class="eq" style="margin-top:6px;font-size:12px;color:var(--mut)">Fᵣ = '+R.map(r=>f(r[1],1)).join(' + ')+' = '+f(T,1)+' N  (→ = sentido positivo do movimento)</div>'}
+function drawGr(){const T=Math.max(5,S.t);[['v','Velocidade v (m/s)','#2f7bff'],['a','Aceleração a (m/s²)','#ef3b36'],['F','Força resultante Fᵣ (N)','#ff7a1a'],['x','Posição x (m)','#1fa35a']].filter((s,i)=>i===+$('#gv').value).forEach((s,i)=>{
+ const c=GC[0],x=c.getContext('2d'),[w,h]=fit(c,x),L=40,B=24,Tp=34,vals=S.hist.map(q=>q[s[0]]),mx=nice(Math.max(1,...vals.map(Math.abs))),lo=Math.min(...vals)<-1e-9?-mx:0,Y=u=>h-B-(u-lo)/(mx-lo)*(h-B-Tp),X=t=>L+t/T*(w-L-12),ink=col.ink;
+ x.clearRect(0,0,w,h);x.strokeStyle=ink;x.lineCap=x.lineJoin='round';x.font='600 11px Fredoka,sans-serif';x.fillStyle=ink;
+ x.globalAlpha=.15;x.lineWidth=1.5;x.setLineDash([5,5]);for(let k=0;k<=4;k++){const yy=Y(lo+(mx-lo)*k/4),xx=L+k/4*(w-L-12);x.beginPath();x.moveTo(L,yy);x.lineTo(w-8,yy);x.moveTo(xx,Tp-6);x.lineTo(xx,h-B);x.stroke()}x.setLineDash([]);x.globalAlpha=1;
+ x.lineWidth=3;x.beginPath();x.moveTo(L,Tp-8);x.lineTo(L,h-B);x.moveTo(L,Y(0));x.lineTo(w-6,Y(0));x.stroke();
+ x.textAlign='right';x.fillText(f(mx,mx<10?1:0),L-5,Tp);x.fillText('0',L-5,Y(0)+4);if(lo<0)x.fillText(f(lo,mx<10?1:0),L-5,h-B);x.textAlign='center';x.fillText('0',L,h-8);x.fillText(f(T,0)+' s',w-24,h-8);
+ if(S.hist.length>1){x.beginPath();S.hist.forEach((q,k)=>k?x.lineTo(X(q.t),Y(q[s[0]])):x.moveTo(X(q.t),Y(q[s[0]])));x.save();x.lineTo(X(S.hist.at(-1).t),Y(0));x.lineTo(X(0),Y(0));x.fillStyle=s[2];x.globalAlpha=.2;x.fill();x.restore();
+  x.beginPath();S.hist.forEach((q,k)=>k?x.lineTo(X(q.t),Y(q[s[0]])):x.moveTo(X(q.t),Y(q[s[0]])));x.strokeStyle=ink;x.lineWidth=8;x.stroke();x.strokeStyle=s[2];x.lineWidth=4.5;x.stroke()}
+ const q=S.hist.at(-1),mx0=X(q.t),my0=Y(q[s[0]]);x.save();x.lineJoin='round';
+ {const y0=Y(0),pill=(t,px,py,al)=>{x.font='700 11px Fredoka,sans-serif';const tw=x.measureText(t).width+10,bx=al==='c'?px-tw/2:px;x.fillStyle='#fff';x.strokeStyle=s[2];x.lineWidth=2;x.setLineDash([]);x.beginPath();x.roundRect(bx,py-8,tw,16,8);x.fill();x.stroke();x.fillStyle=ink;x.textAlign='center';x.fillText(t,bx+tw/2,py+4)};
+  x.setLineDash([6,5]);x.strokeStyle=s[2];x.lineWidth=2.5;x.beginPath();x.moveTo(L,my0);x.lineTo(mx0,my0);x.moveTo(mx0,my0);x.lineTo(mx0,y0);x.stroke();x.setLineDash([]);
+  pill(f(q[s[0]]),L+4,Math.max(Tp-4,Math.min(h-B-8,my0)),'l');pill(f(q.t,1)+' s',Math.min(w-26,Math.max(L+22,mx0)),Math.min(h-9,y0+12),'c')}
+ if(p.obj!=null){const o=OB[p.obj],k=Math.min(1.6,36/Math.max(o.w,o.h));g=x;noLab=1;drawObj(p.obj,mx0,my0+o.h*k/2,k);noLab=0;g=g0}
+ else if(E[cur].kind==='gal'){x.fillStyle='#ef3b36';x.strokeStyle=ink;x.lineWidth=3;x.beginPath();x.arc(mx0,my0,10,0,7);x.fill();x.stroke();x.fillStyle='#fff';x.beginPath();x.moveTo(mx0,my0);x.arc(mx0,my0,8.5,0,Math.PI/2.2);x.closePath();x.fill()}
+ else{x.fillStyle='#2f7bff';x.strokeStyle=ink;x.lineWidth=3;x.beginPath();x.roundRect(mx0-11,my0-11,22,22,5);x.fill();x.stroke()}
+ x.restore();
+ x.font='700 12px Fredoka,sans-serif';x.textAlign='left';const tw=x.measureText(s[1]).width+16;x.fillStyle=s[2];x.beginPath();x.roundRect(8,6,tw,22,11);x.fill();x.strokeStyle=ink;x.lineWidth=2;x.stroke();x.fillStyle='#fff';x.fillText(s[1],16,22)})}
+function reset(){const m0=E[cur];S={t:0,x:m0.x0?m0.x0(p):0,v:p.v0||0,a:0,fr:0,hist:[],lh:-1,slid:null,done:false};run=false;$('#pl').textContent='▶ Iniciar';const m=m0.M(p,0);stepPhys(S,m,0);rec(m);draw()}
+function rec(m){S.hist.push({t:S.t,v:S.v,a:S.a,F:m.M*S.a,x:S.x});S.lh=S.t}
+function tick(ts){const dt=Math.min(.05,(ts-last)/1000)*$('#spd').value;last=ts;
+ if(run){let r=dt;while(r>1e-9){const h=Math.min(.002,r),m=E[cur].M(p,S.t);stepPhys(S,m,h);r-=h;if(S.slid==null&&S.v!==0&&cur===3)S.slid=S.t;if(S.t-S.lh>=.02||S.done)rec(m);if(S.done)break}
+  if(!S.done)stepPhys(S,E[cur].M(p,S.t),0);if(S.done||S.t>=60){run=false;$('#pl').textContent='▶ Iniciar'}draw()}
+ requestAnimationFrame(tick)}
+function build(){const e=E[cur];p={};e.P.forEach(q=>p[q[0]]=q[5]);if(p.obj!=null)p.m=OB[p.obj].m;
+ const sync=(k,v,src)=>{p[k]=v;$('#ctl').querySelectorAll('[data-k="'+k+'"]').forEach(o=>{if(o!==src)o.value=v})};
+ $('#ctl').innerHTML=e.P.map(q=>q[7]==='o'?'<label>'+q[1]+'<select data-k="obj">'+OB.map((o,i)=>'<option value="'+i+'"'+(i==q[5]?' selected':'')+'>'+o.n+' — '+f(o.m,1)+' kg</option>').join('')+'</select></label>':q[7]==='c'?'<label class="ck" style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox" data-k="'+q[0]+'" checked>'+q[1]+'</label>':'<label>'+q[1]+' ('+q[6]+')<div class="pr"><input type="range" data-k="'+q[0]+'" min="'+q[2]+'" max="'+q[3]+'" step="'+q[4]+'" value="'+q[5]+'"><input type="number" data-k="'+q[0]+'" min="'+q[2]+'" max="'+q[3]+'" step="'+q[4]+'" value="'+q[5]+'"></div></label>').join('');
+ $('#ctl').querySelectorAll('input,select').forEach(i=>i.oninput=()=>{const k=i.dataset.k,q=e.P.find(z=>z[0]===k);let v=i.type==='checkbox'?+i.checked:parseFloat(i.value);if(isNaN(v))return;if(i.type!=='checkbox')v=Math.min(q[3],Math.max(q[2],v));sync(k,v,i);if(k==='obj'){p.m=OB[v].m;agOpts()}if(k==='ms'&&p.mk>v)sync('mk',v);if(k==='mk'&&p.ms<v)sync('ms',v);reset()});
+ $('#ctl').querySelectorAll('input[type=number]').forEach(i=>i.onchange=()=>{const q=e.P.find(z=>z[0]===i.dataset.k),v=parseFloat(i.value);i.value=isNaN(v)?p[i.dataset.k]:Math.min(q[3],Math.max(q[2],v))});
+ $('#exi').innerHTML='<b>'+e.n+'</b><br>'+e.intro+'<div class="eq" style="margin:6px 0">'+e.eq+'</div><div style="color:var(--mut)">'+e.vars+' A animação integra as equações a cada 2 ms, com atrito estático e cinético; g = 9,8 m/s².</div>';agOpts();tut(0)}
+function agOpts(){const a=$('#ag'),v=a.value,hv=(p&&p.m>=50);a.innerHTML='<option value="1">Newton empurra</option>'+(mod===0?'':'<option value="2">Newton puxa (corda)</option>')+'';thVis();a.value=[...a.options].some(o=>o.value===v)?v:'1'}
+function thVis(){const r=$('#ctl')&&$('#ctl').querySelector('[data-k="th"]');if(r){const l=r.closest('label');if(l)l.style.display=+$('#ag').value===3?'':'none'}}
+function chipsVis(){$('#vch').querySelectorAll('label').forEach(l=>{const i=l.querySelector('input'),k=i&&i.dataset.v;l.style.display=mod===0&&k&&k!=='F'&&k!=='f'?'none':''})}
+function pickMod(k){mod=k;agOpts();chipsVis();$('#mods').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));$('#ex').innerHTML=E.map((e,i)=>e.mod===k?'<option value="'+i+'">'+e.n+'</option>':'').join('');cur=+$('#ex').value;build()}
+$('#mods').innerHTML=MODS.map((n,i)=>'<button aria-pressed="false">'+(i+1)+'. '+n+'</button>').join('');
+$('#mods').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>pickMod(i));
+$('#ex').onchange=()=>{cur=+$('#ex').value;build()};
+$('#pl').onclick=()=>{if(S.done||S.t>=60)reset();run=!run;$('#pl').textContent=run?'⏸ Pausar':'▶ Iniciar'};
+$('#rs').onclick=reset;addEventListener('resize',draw);$('#ag').onchange=()=>{thVis();reset()};
+$('#vch').innerHTML=[['F','F aplicada'],['P','P peso'],['N','N normal'],['f','f atrito'],['T','T tração'],['R','Fᵣ resultante']].map(([k,n])=>'<label style="--c:'+C[k]+'"><input type="checkbox" data-v="'+k+'" checked>'+n+'</label>').join('');
+$('#vch').onchange=e=>{const t=e.target;if(t.dataset.v)vis[t.dataset.v]=+t.checked;draw()};
+$('#gv').onchange=draw;$('#tg').onclick=()=>{const h=$('#grs').hidden=!$('#grs').hidden;$('#tg').textContent=h?'Mostrar':'Esconder';draw()};
+document.addEventListener('click',e=>{const b=e.target.closest('.i');if(b){const x=b.parentElement.nextElementSibling;x.hidden=!x.hidden}});
+addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('#pl').click()}if(e.key==='r'&&!/INPUT/.test(document.activeElement.tagName))reset()});
+pickMod(0);requestAnimationFrame(t=>{last=t;tick(t)});
+</script></body></html>
