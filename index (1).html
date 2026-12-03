@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Física Virtual | Simuladores de física gratuitos</title>
+<meta name="description" content="Simuladores interativos de física, gratuitos e em português, para estudantes e professores: mecânica, ondulatória, termodinâmica, eletricidade, eletromagnetismo e óptica.">
+<meta name="theme-color" content="#14223a">
+<link rel="canonical" href="https://ovniavistamento-ux.github.io/f-sica-experimental.github.io/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Física Virtual | Simuladores de física gratuitos">
+<meta property="og:description" content="Simuladores interativos de física, gratuitos e em português, para estudantes e professores.">
+<meta property="og:image" content="dinamica.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2728%27 fill=%27%23ff7a1a%27 stroke=%27%2314223a%27 stroke-width=%274%27/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Estilo: o mesmo dos simuladores (contorno grosso, sombra sólida, cantos redondos, Fredoka). Uma cor por área. */
+:root{--bg:#dff3ff;--pn:#fff;--ink:#14223a;--mut:#4d5f7a;--ol:#14223a;--fi:#eef6fb;--ac:#ff7a1a;--bl:#2f7bff;--yl:#ffc21a;--gr:#3ccf7e;--rd:#ef3b36;--sk:#4cc3ff;--navy:#14223a;--display:Fredoka,"Trebuchet MS",sans-serif;--body:Nunito,system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1a30;--pn:#17294a;--ink:#f0f5ff;--mut:#b4c3dc;--ol:#05080f;--fi:#0f1d37;--navy:#08111f;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 var(--body)}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--bl);outline-offset:3px}
+
+/* topo */
+.top{background:var(--navy);border-bottom:4px solid var(--yl);padding-block:12px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;font:700 26px/1 var(--display);letter-spacing:.5px}
+.brand b{color:var(--yl);font-weight:700}
+.brand svg{flex:none}
+.mat{display:flex;gap:8px;align-items:center;margin:0;padding:0;list-style:none}
+.mat li{font:700 14px/1 var(--display);padding:9px 16px;border-radius:99px;border:3px solid var(--yl);color:#14223a;background:var(--yl)}
+.mat li.off{background:transparent;color:#b9ccea;border-color:#3a4d70;border-style:dashed}
+
+/* início */
+.hero{padding-block:34px 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:34px;align-items:center}
+.eyebrow{display:inline-block;font:700 13px/1 var(--display);letter-spacing:1.4px;text-transform:uppercase;padding:7px 12px;border:3px solid var(--ol);border-radius:99px;background:var(--yl);color:#14223a;box-shadow:3px 3px 0 var(--ol)}
+h1{margin:18px 0 0;font:700 clamp(38px,6.2vw,66px)/1.02 var(--display);letter-spacing:.3px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--ac)}
+.lead{margin:16px 0 0;max-width:46ch;color:var(--mut);font-size:18px}
+.search{margin-top:22px;display:flex;gap:10px;max-width:520px}
+.search input{flex:1;min-width:0;height:54px;padding:0 18px;font:700 17px var(--body);color:var(--ink);background:var(--pn);border:3px solid var(--ol);border-radius:14px;box-shadow:3px 3px 0 var(--ol)}
+.search input::placeholder{color:var(--mut);font-weight:500}
+.stat{margin:14px 0 0;color:var(--mut);font-size:15px}
+.stage{position:relative;background:var(--pn);border:3px solid var(--ol);border-radius:22px;box-shadow:6px 6px 0 var(--ol);padding:10px}
+.stage canvas{display:block;width:100%;aspect-ratio:16/11;border-radius:14px;border:3px solid var(--ol);background:#4cc3ff}
+
+/* barra de áreas */
+.areas{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:3px solid var(--ol);padding-block:10px}
+.areas ul{display:flex;gap:8px;margin:0;padding:2px 2px 6px;list-style:none;overflow-x:auto;scrollbar-width:none}
+.areas ul::-webkit-scrollbar{display:none}
+.areas a{display:flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none;font:700 15px/1 var(--display);padding:10px 16px;background:var(--pn);border:3px solid var(--ol);border-radius:14px;box-shadow:0 4px 0 var(--ol)}
+.areas a i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ol);background:var(--c)}
+.areas a:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ol)}
+.areas a.on{background:var(--ol);color:#fff}
+.areas a.on i{border-color:#fff}
+.areas a.soon{border-style:dashed;box-shadow:none;color:var(--mut)}
+.areas a.soon:hover{color:var(--ink)}
+
+/* seções */
+main{padding-block:12px 54px}
+.area{padding-top:34px}
+.ah{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.ic{flex:none;width:64px;height:64px;display:grid;place-items:center;background:var(--c);border:3px solid var(--ol);border-radius:18px;box-shadow:4px 4px 0 var(--ol)}
+.ic svg{width:40px;height:40px;display:block}
+.ah h2{margin:0;font:700 clamp(26px,4vw,34px)/1.1 var(--display)}
+.ah p{margin:2px 0 0;color:var(--mut)}
+.ah .n{margin-left:auto;align-self:flex-start;white-space:nowrap;font:700 13px/1 var(--display);padding:7px 12px;border:3px solid var(--ol);border-radius:99px;background:var(--pn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px;margin:0;padding:0;list-style:none}
+.card{min-width:0;background:var(--pn);border:3px solid var(--ol);border-radius:20px;box-shadow:5px 5px 0 var(--ol);overflow:hidden;transition:transform .12s,box-shadow .12s}
+.card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ol)}
+.card a{display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit}
+.card a:focus-visible{outline-offset:-5px}
+.th{position:relative;border-bottom:3px solid var(--ol);background:var(--fi)}
+.th img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.th span{position:absolute;left:10px;top:10px;font:700 13px/1 var(--display);padding:7px 11px;border:3px solid var(--ol);border-radius:99px;background:var(--c);color:#14223a;box-shadow:2px 2px 0 var(--ol)}
+.body{display:flex;flex-direction:column;gap:10px;padding:16px 18px 18px;flex:1}
+.card h3{margin:0;font:700 22px/1.15 var(--display);text-wrap:balance}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.tags li{font:700 12.5px/1 var(--body);padding:6px 10px;border-radius:99px;background:var(--fi);border:2px solid var(--ol)}
+.btn{margin-top:auto;align-self:flex-start;font:700 16px/1 var(--display);padding:11px 18px;border:3px solid var(--ol);border-radius:14px;background:var(--gr);color:#14223a;box-shadow:0 4px 0 var(--ol)}
+.card:hover .btn{background:var(--yl)}
+.soonc{display:flex;gap:14px;align-items:center;min-height:120px;padding:18px 20px;border:3px dashed var(--ol);border-radius:20px;color:var(--mut);background:transparent;opacity:.85}
+.soonc svg{flex:none;width:34px;height:34px}
+.soonc b{display:block;color:var(--ink);font:700 18px/1.2 var(--display)}
+#vazio{margin:34px 0;font-size:18px;color:var(--mut)}
+footer{background:var(--navy);border-top:4px solid var(--yl);color:#b9ccea;padding-block:22px 30px;font-size:14px}
+footer b{color:#fff;font-family:var(--display);font-size:16px}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero{padding-block:24px 22px}.mat li.off{display:none}.stage{order:2}}
+@media (max-width:520px){.brand{font-size:22px}.ic{width:54px;height:54px}.ic svg{width:34px;height:34px}.ah .n{display:none}.search{flex-direction:column}.search input{height:52px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="#inicio" aria-label="Física Virtual, início">
+<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 12h9M1 20h9M5 28h9" stroke="#ffc21a" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="20" r="12" fill="#ff7a1a" stroke="#fff" stroke-width="3"/><path d="M20 15a8 8 0 0 1 7-3" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+<span>Física <b>Virtual</b></span></a>
+<ul class="mat" aria-label="Matéria"><li aria-current="page">Física</li></ul>
+</div></header>
+
+<section class="hero" id="inicio"><div class="wrap">
+<div>
+<span class="eyebrow">Simuladores gratuitos</span>
+<h1>Veja a física <em>acontecer</em></h1>
+<p class="lead">Mexa nas variáveis, observe o que muda e entenda o porquê. Em português, no computador ou no celular, sem instalar nada.</p>
+<form class="search" role="search" onsubmit="return false"><label for="q" style="position:absolute;left:-9999px">Buscar simulador</label><input id="q" type="search" placeholder="Buscar: atrito, queda livre, Newton…" autocomplete="off"></form>
+<p class="stat" id="stat"></p>
+</div>
+<div class="stage"><canvas id="demo" role="img" aria-label="Animação: um carro vermelho se move com velocidade constante sobre uma régua, com a seta de velocidade."></canvas></div>
+</div></section>
+
+<nav class="areas" aria-label="Áreas da física"><div class="wrap"><ul id="chips"></ul></div></nav>
+
+<main class="wrap" id="lista">
+
+<!-- ===== COMO ADICIONAR UM SIMULADOR: copie um bloco <li class="card"> dentro da <ul class="grid"> da área certa e troque texto, link e imagem. O aviso "Em breve" some sozinho. ===== -->
+
+<section class="area" id="mecanica" data-nome="Mecânica" style="--c:var(--bl)">
+<div class="ah"><div class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 33h32V9z" fill="#fff" stroke="#14223a" stroke-width="3" stroke-linejoin="round"/><rect x="16" y="11" width="10" height="10" rx="2" transform="rotate(-24 21 16)" fill="#ffc21a" stroke="#14223a" stroke-width="3"/></svg></div>
+<div><h2>Mecânica</h2><p>Movimento, forças e energia.</p></div><span class="n"></span></div>
+<ul class="grid">
+<li class="card">
+<a href="cinematica.html">
+<div class="th"><img src="cinematica.png" alt="Simulador de cinemática com um carro vermelho em uma pista, régua e vetor velocidade" width="698" height="401" loading="lazy"><span>Cinemática</span></div>
+<div class="body">
+<h3>Laboratório Virtual de Cinemática</h3>
+<p>Coloque carros na pista e solte objetos de prédios: meça posição, velocidade e aceleração com régua, velocímetro e cronômetro, veja os gráficos em tempo real e teste a resistência do ar e a gravidade de outros planetas.</p>
+<ul class="tags"><li>MRU</li><li>MRUV</li><li>Queda livre</li><li>Gráficos</li></ul>
+<span class="btn">Abrir simulador</span>
+</div></a>
+</li>
+<li class="card">
+<a href="dinamica.html">
+<div class="th"><img src="dinamica.png" alt="Simulador de dinâmica com um boneco empurrando uma geladeira e o dinamômetro de força resultante" width="678" height="412" loading="lazy"><span>Dinâmica</span></div>
+<div class="body">
+<h3>Laboratório Virtual de Dinâmica</h3>
+<p>Empurre e puxe objetos reais, ajuste forças, atrito e massa e acompanhe velocidade, aceleração e força resultante em tempo real. Inclui o experimento mental de Galileu, em tutorial passo a passo.</p>
+<ul class="tags"><li>1ª Lei de Newton</li><li>Força de atrito</li><li>Plano inclinado</li><li>Blocos e polias</li><li>2ª Lei</li></ul>
+<span class="btn">Abrir simulador</span>
+</div></a>
+</li>
+</ul>
+</section>
+
+<section class="area" id="ondulatoria" data-nome="Ondulatória" style="--c:var(--gr)">
+<div class="ah"><div class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 21c4-14 9-14 12 0s8 14 11 0 6-10 11-4" fill="none" stroke="#14223a" stroke-width="9" stroke-linecap="round"/><path d="M3 21c4-14 9-14 12 0s8 14 11 0 6-10 11-4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></div>
+<div><h2>Ondulatória</h2><p>Ondas, som e oscilações.</p></div><span class="n"></span></div>
+<ul class="grid"></ul>
+</section>
+
+<section class="area" id="termodinamica" data-nome="Termodinâmica" style="--c:var(--rd)">
+<div class="ah"><div class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="15" y="3" width="10" height="24" rx="5" fill="#fff" stroke="#14223a" stroke-width="3"/><circle cx="20" cy="29" r="8" fill="#ffc21a" stroke="#14223a" stroke-width="3"/><path d="M20 10v19" stroke="#14223a" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+<div><h2>Termodinâmica</h2><p>Calor, temperatura e gases.</p></div><span class="n"></span></div>
+<ul class="grid"></ul>
+</section>
+
+<section class="area" id="eletricidade" data-nome="Eletricidade" style="--c:var(--yl)">
+<div class="ah"><div class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M23 3 9 23h10l-3 14 16-22H22z" fill="#fff" stroke="#14223a" stroke-width="3" stroke-linejoin="round"/></svg></div>
+<div><h2>Eletricidade</h2><p>Cargas, correntes e circuitos.</p></div><span class="n"></span></div>
+<ul class="grid"></ul>
+</section>
+
+<section class="area" id="eletromagnetismo" data-nome="Eletromagnetismo" style="--c:var(--ac)">
+<div class="ah"><div class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 6v14a10 10 0 0 0 20 0V6" fill="none" stroke="#14223a" stroke-width="12"/><path d="M10 6v14a10 10 0 0 0 20 0V6" fill="none" stroke="#fff" stroke-width="6"/><path d="M10 6v9" stroke="#ef3b36" stroke-width="6"/><path d="M30 6v9" stroke="#2f7bff" stroke-width="6"/></svg></div>
+<div><h2>Eletromagnetismo</h2><p>Campos magnéticos e indução.</p></div><span class="n"></span></div>
+<ul class="grid"></ul>
+</section>
+
+<section class="area" id="optica" data-nome="Óptica" style="--c:var(--sk)">
+<div class="ah"><div class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3c13 10 13 24 0 34C7 27 7 13 20 3z" fill="#fff" stroke="#14223a" stroke-width="3" stroke-linejoin="round"/><path d="M2 20h8M30 20h8" stroke="#14223a" stroke-width="3" stroke-linecap="round"/></svg></div>
+<div><h2>Óptica</h2><p>Luz, espelhos e lentes.</p></div><span class="n"></span></div>
+<ul class="grid"></ul>
+</section>
+
+<p id="vazio" hidden>Nenhum simulador encontrado. Tente outra palavra ou limpe a busca.</p>
+</main>
+
+<footer><div class="wrap"><b>Física Virtual</b> · simuladores gratuitos para estudantes e professores.</div></footer>
+
+<script>
+(function(){
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+var secs=$$('.area'),chips=$('#chips'),q=$('#q');
+function norm(t){return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+
+/* chips das áreas + contagem + aviso "em breve" automático */
+secs.forEach(function(s){
+  var n=$$('.card',s).length,g=$('.grid',s),nome=s.dataset.nome;
+  $('.n',s).textContent=n?(n+(n>1?' simuladores':' simulador')):'em breve';
+  if(!n){var d=document.createElement('li');d.className='soonc';d.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5"/><path d="M20 11v10l6 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><div><b>Em breve</b>Simuladores de '+nome.toLowerCase()+' estão a caminho.</div>';g.appendChild(d)}
+  var li=document.createElement('li'),a=document.createElement('a');a.href='#'+s.id;a.dataset.id=s.id;a.className=n?'':'soon';a.style.setProperty('--c',getComputedStyle(s).getPropertyValue('--c')||'');a.innerHTML='<i></i>'+nome;a.firstChild.style.background='var('+s.getAttribute('style').match(/--c:var\((--\w+)\)/)[1]+')';li.appendChild(a);chips.appendChild(li)});
+var tot=$$('.card').length,ar=secs.filter(function(s){return $$('.card',s).length}).length;
+$('#stat').textContent=tot+(tot>1?' simuladores':' simulador')+' em '+ar+(ar>1?' áreas':' área')+', e mais a caminho.';
+
+/* destaque da área visível */
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){$$('.areas a').forEach(function(a){a.classList.toggle('on',a.dataset.id===e.target.id)})}})},{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s)});
+}
+
+/* busca */
+q.addEventListener('input',function(){
+  var t=norm(q.value.trim()),any=0;
+  secs.forEach(function(s){var vis=0;$$('.card',s).forEach(function(c){var ok=!t||norm(c.textContent).indexOf(t)>=0;c.hidden=!ok;if(ok)vis++});
+    $$('.soonc',s).forEach(function(c){c.hidden=!!t});s.hidden=!!t&&!vis;any+=vis});
+  $('#vazio').hidden=!t||any>0;
+});
+
+/* animação do topo: carro em MRU sobre a régua (mesmo desenho do simulador de cinemática) */
+var cv=$('#demo'),g=cv.getContext('2d'),W=0,H=0,t0=performance.now(),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,vis=true;
+function fit(){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);g.setTransform(d,0,0,d,0,0)}
+function car(x,y,rot){g.save();g.translate(x,y);g.lineJoin='round';g.lineWidth=3;g.strokeStyle='#14223a';g.fillStyle='#ef3b36';
+  g.beginPath();g.roundRect(-34,-30,68,20,9);g.fill();g.stroke();g.beginPath();g.moveTo(-16,-30);g.lineTo(-9,-47);g.lineTo(15,-47);g.lineTo(24,-30);g.closePath();g.fill();g.stroke();
+  g.fillStyle='#c6f1ff';g.beginPath();g.moveTo(-11,-32);g.lineTo(-6,-44);g.lineTo(3,-44);g.lineTo(3,-32);g.closePath();g.fill();g.stroke();g.beginPath();g.moveTo(8,-32);g.lineTo(8,-44);g.lineTo(14,-44);g.lineTo(19,-32);g.closePath();g.fill();g.stroke();
+  g.fillStyle='#fff6a8';g.beginPath();g.arc(30,-22,4,0,7);g.fill();g.stroke();
+  [-20,20].forEach(function(d){g.fillStyle='#222b3d';g.beginPath();g.arc(d,-9,10,0,7);g.fill();g.stroke();g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();for(var k=0;k<2;k++){var a=rot+k*1.57;g.moveTo(d+Math.cos(a)*6,-9+Math.sin(a)*6);g.lineTo(d-Math.cos(a)*6,-9-Math.sin(a)*6)}g.stroke();g.strokeStyle='#14223a';g.lineWidth=3});g.restore()}
+function frame(now){
+  var T=((now-t0)/1000)%24,v=2,x=v*T,ppm=Math.max(34,W/12),sx=W*.36,ry=H*.64,rh=H*.12;
+  var sk=g.createLinearGradient(0,0,0,H);sk.addColorStop(0,'#4cc3ff');sk.addColorStop(1,'#e2f6ff');g.fillStyle=sk;g.fillRect(0,0,W,H);
+  g.fillStyle='rgba(255,255,255,.92)';[[.18,.14],[.58,.08],[.88,.2]].forEach(function(c){var cx=(((c[0]*W-x*ppm*.12)%(W+140))+W+140)%(W+140)-70,cy=c[1]*H;[[0,0,20],[20,5,15],[-20,6,13]].forEach(function(p){g.beginPath();g.arc(cx+p[0],cy+p[1],p[2],0,7);g.fill()})});
+  g.fillStyle='#52c36b';g.fillRect(0,ry+rh,W,H);g.fillStyle='#3a4254';g.fillRect(0,ry,W,rh);
+  g.strokeStyle='#fff';g.lineWidth=3;g.setLineDash([18,14]);g.lineDashOffset=(x*ppm)%32;g.beginPath();g.moveTo(0,ry+rh/2);g.lineTo(W,ry+rh/2);g.stroke();g.setLineDash([]);g.lineDashOffset=0;
+  var by=ry+rh+8,bh=Math.max(30,H*.11);g.fillStyle='#ffd23f';g.strokeStyle='#14223a';g.lineWidth=3;g.beginPath();g.roundRect(5,by,W-10,bh,8);g.fill();g.stroke();
+  g.fillStyle='#14223a';g.font='700 12px Fredoka,sans-serif';g.textAlign='center';g.lineWidth=1.5;
+  var m0=Math.floor(x-sx/ppm)-1,m1=Math.ceil(x+(W-sx)/ppm)+1;for(var m=m0;m<=m1;m++){var px=sx+(m-x)*ppm;if(px<8||px>W-8)continue;var M=m%5==0;g.beginPath();g.moveTo(px,by);g.lineTo(px,by+(M?14:9));g.stroke();if(m>=0)g.fillText(m,px,by+bh-6)}
+  car(sx,ry+rh*.78,x*ppm/10*1.3);
+  g.strokeStyle='#14223a';g.lineWidth=2;g.beginPath();g.moveTo(sx,ry-48);g.lineTo(sx,by);g.stroke();
+  var ay=ry-72,L=v*ppm*.7;g.strokeStyle=g.fillStyle='#0a93ad';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(sx,ay);g.lineTo(sx+L,ay);g.stroke();g.beginPath();g.moveTo(sx+L+9,ay);g.lineTo(sx+L-3,ay-8);g.lineTo(sx+L-3,ay+8);g.fill();
+  var tx='v = 2,0 m/s';g.font='700 13px Fredoka,sans-serif';g.textAlign='left';g.lineWidth=4;g.lineJoin='round';g.strokeStyle='#fff';g.strokeText(tx,sx+L+16,ay+5);g.fillStyle='#0a5c6e';g.fillText(tx,sx+L+16,ay+5);
+  var lb='t = '+T.toFixed(1).replace('.',',')+' s   ·   x = '+x.toFixed(1).replace('.',',')+' m';g.font='700 14px Fredoka,sans-serif';var w=g.measureText(lb).width+22;g.fillStyle='rgba(255,255,255,.92)';g.strokeStyle='#14223a';g.lineWidth=3;g.beginPath();g.roundRect(12,12,w,30,15);g.fill();g.stroke();g.fillStyle='#14223a';g.textAlign='left';g.fillText(lb,23,32);
+}
+function loop(now){if(vis)frame(now);requestAnimationFrame(loop)}
+fit();addEventListener('resize',function(){fit();if(reduce)frame(t0+4000)});
+if(reduce){frame(t0+4000)}else{requestAnimationFrame(loop);if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(cv)}
+})();
+</script>
+</body>
+</html>
